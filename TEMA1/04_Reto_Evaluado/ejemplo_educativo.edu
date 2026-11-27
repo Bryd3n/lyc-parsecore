@@ -1,0 +1,29 @@
+// Ejemplo de programa en EduLang para educación algorítmica básica
+// Diseñado para estudiantes hispanohablantes
+
+definir nombre como texto
+definir limite como entero
+definir suma como entero
+definir i como entero
+
+nombre = "Estudiante UNEG"
+limite = 10
+suma = 0
+i = 1
+
+mostrar("Bienvenido a EduLang:")
+mostrar(nombre)
+
+mientras i <= limite hacer
+    suma = suma + i
+    i = i + 1
+fin_mientras
+
+mostrar("La sumatoria de los primeros 10 numeros enteros es:")
+mostrar(suma)
+
+si suma > 50 entonces
+    mostrar("La sumatoria supero el valor umbral de 50.")
+sino
+    mostrar("La sumatoria esta por debajo o igual a 50.")
+fin_si

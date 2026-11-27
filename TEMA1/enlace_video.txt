@@ -1,0 +1,14 @@
+# Enlace al Video de Defensa del Tema 1 (Google Drive)
+# Asignatura: Lenguajes y Compiladores (Lapso 2026-II) - UNEG
+# Docente: Msc. Félix Márquez (lyc_fmarquez@e.uneg.edu.ve)
+# Grupo: ParseCore - "Estructurando la sintaxis, optimizando la ejecución."
+# Integrantes:
+#   - Brayan Carreño (C.I. V-32.015.527) - Líder
+#   - Eliseo Meneses (C.I. V-31.809.899)
+#   - Luis Rojas (C.I. V-30.931.891)
+#   - Paola Peña (C.I. V-31.152.816)
+# Planteamiento 1: Comparativa de AFD vs. AFN en el análisis léxico de lenguajes modernos
+# Archivo de Video: Defensa_Tema1_ParseCore_Final.mp4
+
+Enlace Oficial de Google Drive (Acceso con enlace):
+[REGISTRAR_AQUI_EL_ENLACE_DE_GOOGLE_DRIVE]
