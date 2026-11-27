@@ -25,21 +25,16 @@ TEMA 1/
 │   └── INFORME_TEMA1_PARSECORE.md
 ├── 02_Presentacion/              # Material de apoyo para la defensa en video
 │   ├── Presentacion_Tema1_ParseCore.pdf    (Diseño Apple Widescreen 16:9 en alta resolución)
-│   ├── Presentacion_Tema1_ParseCore.pptx   (Diapositivas editables en PowerPoint)
 │   └── presentacion_apple.html
-├── 03_Guion_Defensa/             # Guion palabra por palabra para la grabación de los 4 integrantes
-│   ├── Guion_Defensa_Tema1_ParseCore.pdf
-│   ├── Guion_Defensa_Tema1_ParseCore.docx
-│   └── GUIA_Y_GUION_DEFENSA_VIDEO.md
 ├── 04_Reto_Evaluado/             # Código y pruebas del Reto Evaluado Altruista
 │   ├── edulang_transpiler.py     (Transpilador y tokenizador didáctico en español)
 │   └── ejemplo_educativo.edu     (Programa de ejemplo para validación)
 ├── 05_Generadores_y_Scripts/     # Scripts de compilación automática
 │   ├── generar_informe.py
 │   ├── generar_presentacion_apple_pdf.py
-│   ├── generar_presentacion.py
-│   └── generar_guion_docx.py
+│   └── generar_presentacion.py
 ├── Enunciado_Oficial_Tema1.pdf   # Guía y pautas oficiales del docente
+├── enlace_video.txt              # Enlace al video de defensa unificado en Google Drive
 └── README.md                     # Índice principal y guía de entrega
 ```
 
