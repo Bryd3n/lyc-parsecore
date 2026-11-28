@@ -8,7 +8,10 @@
 #   - Luis Rojas (C.I. V-30.931.891)
 #   - Paola Peña (C.I. V-31.152.816)
 # Planteamiento 1: Comparativa de AFD vs. AFN en el análisis léxico de lenguajes modernos
-# Archivo de Video: Defensa_Tema1_ParseCore_Final.mp4
+# Archivo de Video: Video LyC V1.mp4 (Formato MP4, 1080p, Video Unificado)
 
-Enlace Oficial de Google Drive (Acceso con enlace):
-[REGISTRAR_AQUI_EL_ENLACE_DE_GOOGLE_DRIVE]
+Enlace Oficial de Google Drive al Video de Defensa:
+https://drive.google.com/file/d/1Bcqhox7DDYNmTQkbyU9OkC47atcKNsjv/view?usp=sharing
+
+Enlace a la Carpeta de Entrega del Tema 1 en Google Drive:
+https://drive.google.com/drive/folders/1sgBJc20uKKdGFylFNFMcbQamEwYU8k-l?usp=sharing

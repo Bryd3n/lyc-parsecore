@@ -41,4 +41,5 @@ TEMA 1/
 ---
 
 ## 🎬 Enlace al Video de Defensa
-* **Google Drive:** [Registrar aquí el enlace del video unificado .mp4]
+* **Video Directo en Google Drive:** [Video de Defensa Tema 1 - ParseCore](https://drive.google.com/file/d/1Bcqhox7DDYNmTQkbyU9OkC47atcKNsjv/view?usp=sharing)
+* **Carpeta en Google Drive:** [Carpeta de Entrega Tema 1](https://drive.google.com/drive/folders/1sgBJc20uKKdGFylFNFMcbQamEwYU8k-l?usp=sharing)
