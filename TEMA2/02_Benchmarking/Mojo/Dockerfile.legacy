@@ -1,0 +1,19 @@
+# Imagen reproducible para la variante histórica con `fn` (Mojo 24.3)
+# Uso:
+#   docker build -f Dockerfile.legacy -t parsecore-mojo-legacy .
+#   docker run --rm parsecore-mojo-legacy
+#   docker run --rm parsecore-mojo-legacy /usr/bin/time -v ./benchmark_legacy
+FROM nvmxai/mojo@sha256:4aa86830b0a7260247dd9916f8aee9e5b3ed6c430d28f18da146ca9e10cb27dc
+
+# `time` para medir Max RSS (el repo de Modular en la imagen está obsoleto;
+# se ignora su error de actualización y se instala desde Ubuntu).
+RUN (apt-get update || true) \
+    && apt-get install -y --no-install-recommends time
+
+WORKDIR /work
+COPY benchmark_matriz_legacy_fn.mojo /work/benchmark_matriz_legacy_fn.mojo
+
+RUN /root/.modular/pkg/packages.modular.com_mojo/bin/mojo \
+        build /work/benchmark_matriz_legacy_fn.mojo -o /work/benchmark_legacy
+
+CMD ["./benchmark_legacy"]
