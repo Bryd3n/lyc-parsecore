@@ -26,10 +26,8 @@ TEMA2/
 │   ├── Rust/                       # Implementación disponible
 │   └── README.md                   # Hardware e instrucciones de ejecución
 ├── 03_DSL_Drones/                  # Actividad III: especificación y escenarios A/B
-├── 04_Defensas_Individuales/       # Material de apoyo y enlaces a las defensas
-│   ├── Brayan/
-│   └── video_brayan.txt
-└── 05_Generadores_y_Scripts/       # Scripts de generación de documentos
+└── 04_Defensas_Individuales/       # Enlaces a las defensas individuales
+    └── video_brayan.txt
 ```
 
 ---
@@ -37,7 +35,6 @@ TEMA2/
 ## ✅ Estado actual del repositorio
 
 - [x] Código Rust del benchmark de matrices 600×600.
-- [x] Guion y presentación de la defensa individual de Brayan.
 - [x] Video de la defensa individual de Brayan (8:21 min).
 - [ ] Informe final en PDF (APA 7ma).
 - [ ] Códigos R, Python y Mojo.
@@ -65,4 +62,4 @@ El resto de los lenguajes se integrará en `02_Benchmarking/` cuando el equipo e
 
 - Video: 8:21 min, rostro visible y audio normalizado.
 - Enlace: ver [`04_Defensas_Individuales/video_brayan.txt`](04_Defensas_Individuales/video_brayan.txt).
-- Material de apoyo: [`04_Defensas_Individuales/Brayan/`](04_Defensas_Individuales/Brayan/).
+- Google Drive: [Defensa_Brayan_Tema2.mp4](https://drive.google.com/file/d/1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e/view?usp=sharing) (público, solo lectura).

@@ -1,0 +1,19 @@
+# Enlace al Video de Defensa Individual — Tema 2
+# Asignatura: Lenguajes y Compiladores (Lapso 2026-II) — UNEG
+# Docente: Ing. Félix Márquez, Msc.
+# Equipo: ParseCore — "Estructurando la sintaxis, optimizando la ejecución."
+# Expositor: Brayan Carreño (C.I. V-32.015.527)
+#
+# Archivo: Defensa_Brayan_Tema2.mp4
+# Duración: 8:21 min
+# Formato: MP4, 1280x720, 30 fps, audio AAC 192 kbps
+# Permiso: cualquier persona con el enlace puede verlo (lector)
+#
+# Enlace público en Google Drive:
+https://drive.google.com/file/d/1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e/view?usp=sharing
+#
+# Descarga directa desde Google Drive:
+https://drive.usercontent.google.com/download?id=1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e&export=download
+#
+# Identificador del archivo en Google Drive:
+# 1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e
