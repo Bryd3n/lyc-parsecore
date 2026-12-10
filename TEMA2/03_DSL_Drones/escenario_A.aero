@@ -1,0 +1,123 @@
+// =============================================================================
+// Equipo ParseCore - Lenguajes y Compiladores 2026-II (UNEG)
+// DSL: AERO  |  Escenario Operativo A
+// Evasion dinamica de obstaculos y gestion critica de bateria en ruta
+//
+// NOTA: usa SOLO las primitivas obligatorias del enunciado:
+//   armar_motores, despegar(altitud_m), aterrizar_seguro, mover_a(x,y,z),
+//   leer_altitud(), leer_bateria(), distancia_obstaculo(), activar_retorno_base()
+// y las estructuras si/entonces/sino_si/sino/fin_si y mientras/hacer/fin_mientras.
+// Los comentarios inician con "//" y los ignora el analizador lexico.
+// =============================================================================
+
+// ---- Constantes de mision (identificadores de usuario) ----------------------
+const UMBRAL_OBSTACULO = 3.5 m       // distancia minima segura
+const BATERIA_CRITICA  = 18 %        // por debajo: abortar ruta
+const ALTITUD_CRUCERO  = 10 m
+const ASCENSO_EVASION  = 3.0 m       // ascenso compensatorio
+const MAX_CICLOS       = 200         // guarda de seguridad anti-bucle infinito
+
+// ---- Waypoints de la patrulla (x, y) ----------------------------------------
+const WP1 = (20, 0)
+const WP2 = (20, 20)
+const WP3 = (0, 20)
+const WP4 = (0, 0)
+
+mision patrulla_con_evasion() {
+
+  // Variables de estado de la mision
+  var mision_activa   = verdadero
+  var ciclos          = 0
+  var indice_wp       = 1
+  var obstaculo       = 0.0 m
+  var bateria         = 100 %
+  var altitud_actual  = 0.0 m
+  var destino_x       = 0.0 m
+  var destino_y       = 0.0 m
+  var eventos         = 0
+  var pos_x           = 0.0 m      // ultima posicion conocida
+  var pos_y           = 0.0 m
+
+  // ---- Pre-vuelo ------------------------------------------------------------
+  bateria = leer_bateria()
+  si bateria < BATERIA_CRITICA entonces
+    registrar("PREVUELO: bateria insuficiente, mision cancelada")
+    retornar
+  fin_si
+
+  armar_motores()
+  despegar(ALTITUD_CRUCERO)
+
+  // ---- Bucle principal de patrulla -----------------------------------------
+  mientras mision_activa y (ciclos < MAX_CICLOS) hacer
+
+    ciclos = ciclos + 1
+
+    // 1) Lecturas de sensores en cada ciclo
+    obstaculo      = distancia_obstaculo()
+    bateria        = leer_bateria()
+    altitud_actual = leer_altitud()
+
+    // 2) PRIORIDAD MAXIMA: bateria critica
+    si bateria < BATERIA_CRITICA entonces
+      registrar("CRITICO: bateria " + bateria + " -> retorno a base")
+      eventos = eventos + 1
+      activar_retorno_base()
+      aterrizar_seguro()
+      mision_activa = falso
+
+    // 3) Obstaculo por debajo del umbral: suspender avance y evadir
+    sino_si obstaculo < UMBRAL_OBSTACULO entonces
+      registrar("EVASION: obstaculo a " + obstaculo + " m")
+      eventos = eventos + 1
+      // ascenso compensatorio (no se avanza en este ciclo)
+      mover_a(pos_x, pos_y, altitud_actual + ASCENSO_EVASION)
+      // reevaluar el entorno antes de continuar
+      obstaculo = distancia_obstaculo()
+      si obstaculo < UMBRAL_OBSTACULO entonces
+        registrar("EVASION: obstaculo persiste, se mantiene posicion")
+      fin_si
+
+    // 4) Condiciones seguras: avanzar al waypoint actual
+    sino
+      si indice_wp == 1 entonces
+        destino_x = WP1.x
+        destino_y = WP1.y
+      sino_si indice_wp == 2 entonces
+        destino_x = WP2.x
+        destino_y = WP2.y
+      sino_si indice_wp == 3 entonces
+        destino_x = WP3.x
+        destino_y = WP3.y
+      sino
+        destino_x = WP4.x
+        destino_y = WP4.y
+      fin_si
+
+      mover_a(destino_x, destino_y, ALTITUD_CRUCERO)
+      pos_x = destino_x
+      pos_y = destino_y
+      indice_wp = indice_wp + 1
+
+      // Ruta completada: finalizar misión de forma segura
+      si indice_wp > 4 entonces
+        registrar("RUTA COMPLETA: aterrizaje")
+        aterrizar_seguro()
+        mision_activa = falso
+      fin_si
+    fin_si
+
+  fin_mientras
+
+  // ---- Cierre seguro: nunca dejar motores armados ---------------------------
+  si mision_activa entonces
+    // Salio por MAX_CICLOS (guarda de seguridad)
+    registrar("TIMEOUT: se alcanzo MAX_CICLOS, aterrizaje")
+    aterrizar_seguro()
+    mision_activa = falso
+  fin_si
+
+  registrar("FIN: ciclos=" + ciclos + " eventos=" + eventos)
+}
+
+ejecutar patrulla_con_evasion()
