@@ -1,0 +1,10 @@
+# Binarios compilados (no subir al repo)
+benchmark_matriz
+benchmark_legacy
+benchmark_matriz.exe
+benchmark_legacy.exe
+
+# Entornos locales
+.pixi/
+__pycache__/
+*.pyc
