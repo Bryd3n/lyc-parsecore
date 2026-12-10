@@ -21,11 +21,14 @@
 
 ```text
 TEMA2/
-├── 01_Informe/                     # Informe académico formal (APA 7ma)
+├── 01_Informe/                     # Informe académico formal (APA 7ma) + PDF
 ├── 02_Benchmarking/                # Actividad II: R, Python, Rust y Mojo
-│   ├── Rust/                       # Implementación disponible
-│   └── README.md                   # Hardware e instrucciones de ejecución
-├── 03_DSL_Drones/                  # Actividad III: especificación y escenarios A/B
+│   ├── Rust/                       # Implementación y resultados (i5)
+│   ├── Python/                     # Implementación y resultados (Paola Peña)
+│   ├── Mojo/                       # Aporte de Luis Rojas + N=600 validado
+│   ├── R/                          # Pendiente de entrega (Eliseo Meneses)
+│   └── README.md                   # Protocolo, hardware y tabla comparativa
+├── 03_DSL_Drones/                  # Actividad III: especificación, escenarios A/B y validador
 └── 04_Defensas_Individuales/       # Enlaces a las defensas individuales
     └── video_brayan.txt
 ```
@@ -34,27 +37,41 @@ TEMA2/
 
 ## ✅ Estado actual del repositorio
 
-- [x] Código Rust del benchmark de matrices 600×600.
+- [x] Códigos Rust y Python del benchmark 600×600, con el protocolo común.
+- [x] Mojo ajustado a N=600 y validado con el runtime oficial 1.2.0 (checksum equivalente).
+- [x] Especificación del DSL AERO-PC, escenarios A/B y validador léxico-sintáctico.
+- [x] Informe integrado en DOCX y PDF (APA 7ma; resumen de 244 palabras).
 - [x] Video de la defensa individual de Brayan (8:21 min).
-- [ ] Informe final en PDF (APA 7ma).
-- [ ] Códigos R, Python y Mojo.
-- [ ] Especificación del DSL y escenarios A/B.
+- [ ] Implementación R (Eliseo Meneses).
 - [ ] Videos de Eliseo, Luis y Paola.
 
 ---
 
-## 🧮 Benchmark — Rust
+## 🧮 Benchmark — Resultados
 
-**Algoritmo:** multiplicación de matrices densas 600×600 en `f64` (216,000,000 operaciones `O(N³)`), sin librerías externas.
+**Algoritmo:** multiplicación de matrices densas 600×600 en `f64` (216,000,000 operaciones `O(N³)`), sin librerías externas. Tres corridas por lenguaje; traza `ΣC[i,i]` como checksum.
 
-**Resultado de referencia:** 38.401 ms promedio de 3 corridas, checksum `88209.000000`, 8.240 MB en los tres buffers contiguos.
+### Máquina de referencia (i5-13420H, Windows 11)
+
+| Lenguaje | Tiempo promedio (ms) | Memoria pico / base (MB) | Checksum |
+| :--- | ---: | ---: | ---: |
+| **GNU R** | Pendiente | Pendiente | — |
+| **Python 3.12.2** | 12,709.750 | 75.145 (pico del proceso; 8.240 base) | 88209.000000 |
+| **Rust (LLVM release)** | 39.614 | 8.240 (3 buffers `f64`) | 88209.000000 |
+
+### Validación de Mojo (runtime 1.2.0)
+
+| Lenguaje | Tiempo promedio (ms) | Memoria pico (MB) | Checksum |
+| :--- | ---: | ---: | ---: |
+| **Mojo 1.2.0** | 67.186 | 19.04 (Max RSS) | 88209.00000000003 |
+
+**Lectura:** en la i5, Rust es ~321× más rápido que Python. Mojo se validó con el runtime oficial 1.2.0 y checksum equivalente, lo que confirma el protocolo y la equivalencia matemática. Detalle completo en [`02_Benchmarking/README.md`](02_Benchmarking/README.md), [`02_Benchmarking/Mojo/README_MOJO_N600.md`](02_Benchmarking/Mojo/README_MOJO_N600.md) y en el informe [`01_Informe/Informe_Tema2_ParseCore.pdf`](01_Informe/Informe_Tema2_ParseCore.pdf).
 
 ```powershell
-cd 02_Benchmarking/Rust
-cargo run --release
+cd 02_Benchmarking/Rust;   cargo run --release
+cd 02_Benchmarking/Python; python benchmark_matrices.py --n 600 --reps 3
+cd 02_Benchmarking/Mojo;   pixi run benchmark   # runtime Mojo 1.2
 ```
-
-El resto de los lenguajes se integrará en `02_Benchmarking/` cuando el equipo entregue sus implementaciones.
 
 ---
 

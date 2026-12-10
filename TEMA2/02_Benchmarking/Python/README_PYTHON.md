@@ -41,13 +41,30 @@ Se implementó el mismo algoritmo que fijó el equipo en `TEMA2/02_Benchmarking/
 
 > El checksum coincide exactamente con el de Rust (`88209.000000`), lo que confirma la equivalencia matemática del benchmark.
 
+### Medición unificada en la máquina de referencia (Windows nativo, CPython 3.12.2)
+
+Para la tabla oficial del informe se repitió el benchmark el **10/12/2026** en la máquina de referencia del equipo (Intel Core i5-13420H, 16 GB RAM, Windows 11), con `PYTHONUTF8=1`:
+
+| Métrica | Valor |
+|---|---:|
+| Tiempo promedio | **12,709.750 ms** |
+| Corridas | 13,073.520 / 12,342.648 / 12,713.083 ms |
+| Tiempo mínimo | 12,342.648 ms |
+| Tiempo máximo | 13,073.520 ms |
+| Memoria pico real (PeakWorkingSet) | **75.145 MB** |
+| Memoria base de estructuras | 8.240 MB |
+| Checksum (traza) | **88209.000000** |
+
+La diferencia frente a los 18,252 ms de Docker se explica por el entorno: el contenedor se limitó a `--cpus=1` y una VM con ~3.95 GB, mientras que la corrida nativa usa todos los recursos del host y otra revisión de CPython (3.12.2 frente a 3.12.16). Ambas mediciones son válidas; la fila del informe usa la corrida nativa para que Python y Rust compartan exactamente la misma máquina y sistema operativo. R queda pendiente de la entrega de su responsable.
+
 ### Comparación con Rust (referencia del repositorio)
 
-- Rust: **38.401 ms** promedio, 3 corridas, checksum `88209.000000`.
-- Python: **18,252 ms** promedio en Docker.
-- **Python es ≈ 475 veces más lento que Rust** en este algoritmo ($18{,}252 / 38.401 \approx 475$).
+- Rust unificado (misma máquina, 3 corridas): **39.614 ms**; checksum `88209.000000`.
+- Python unificado (Windows nativo): **12,709.750 ms**.
+- **Python es ≈ 321 veces más lento que Rust** en este algoritmo ($12{,}709.750 / 39.614 \approx 321$).
+- Con los valores originales de Paola en Docker (18,252 ms) y la referencia previa de Rust (38.401 ms), la relación era ≈ 475×; la conclusión cualitativa no cambia.
 
-**Sobre la memoria:** Rust reporta **8.240 MB** como suma teórica de los tres buffers `f64` (en Windows no mide RSS real). Python reporta **8.240 MB** teóricos de buffers, pero su **pico real de proceso es 71.4 MB** por el costo de los objetos `float`, los punteros de las listas y el runtime. Para una comparación estrictamente justa, el equipo debería medir el RSS real de Rust en Linux/WSL2; de lo contrario se está comparando "buffers teóricos" contra "proceso completo".
+**Sobre la memoria:** Rust reporta **8.240 MB** como suma teórica de los tres buffers `f64` (en Windows no mide RSS real). Python reporta **8.240 MB** teóricos de buffers, pero su **pico real de proceso es 75.1 MB** por el costo de los objetos `float`, los punteros de las listas y el runtime. Para una comparación estrictamente justa, el equipo debería medir el RSS real de Rust en Linux/WSL2; de lo contrario se está comparando "buffers teóricos" contra "proceso completo".
 
 ## 3. Entorno de prueba
 
@@ -106,7 +123,7 @@ for i in range(n):      # NEWLINE, INDENT
 - **Todo es un objeto:** los `float` del benchmark son objetos (`PyFloatObject`) con overhead de memoria, no valores `double` "crudos".
 - **Enlace tardío:** las referencias a nombres se resuelven en ejecución (legibilidad alta, pero menos verificaciones estáticas que Rust/Mojo).
 - **Gramática:** CPython tokeniza → construye el AST (`ast`) → compila a **bytecode** → lo ejecuta en la **VM** (`ceval.c`). El bytecode se puede inspeccionar con `dis`.
-- **Sin compilación nativa por defecto:** el bucle de 216 millones de iteraciones se ejecuta como instrucciones de bytecode, con despacho y chequeos dinámicos en cada iteración. Eso explica la diferencia de ~475× frente a Rust.
+- **Sin compilación nativa por defecto:** el bucle de 216 millones de iteraciones se ejecuta como instrucciones de bytecode, con despacho y chequeos dinámicos en cada iteración. Eso explica la diferencia de ~321× frente a Rust en la medición unificada (o ~475× con los valores Docker originales).
 
 ### CPython VM y GIL
 - **CPython VM:** intérprete de bytecode; no genera código máquina nativo como Rust o Mojo (la JIT experimental de 3.13+ está desactivada por defecto).
@@ -124,7 +141,9 @@ for i in range(n):      # NEWLINE, INDENT
 
 | Lenguaje | Tiempo promedio (ms) | Memoria pico real (MB) | Checksum |
 |---|---:|---:|---:|
-| **Python (CPython 3.12, Docker)** | **18,252.247** | **71.355** | 88209.000000 |
-| Rust (referencia, Windows) | 38.401 | 8.240 (teórica) | 88209.000000 |
+| **Python (CPython 3.12.2, Windows nativo, fila del informe)** | **12,709.750** | **75.145** | 88209.000000 |
+| Python (CPython 3.12.16, Docker/WSL2, referencia de Paola) | 18,252.247 | 71.355 | 88209.000000 |
+| Rust (misma máquina, fila del informe) | 39.614 | 8.240 (teórica) | 88209.000000 |
+| Rust (referencia previa del repositorio) | 38.401 | 8.240 (teórica) | 88209.000000 |
 
 **Lectura:** Python prioriza legibilidad y productividad, pero paga un costo alto en cómputo intensivo por la VM, el tipado dinámico y el GIL. Rust/Mojo priorizan rendimiento y control de memoria. Esa es exactamente la tensión que el informe debe analizar en la Actividad II.
