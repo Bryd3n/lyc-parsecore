@@ -18,7 +18,9 @@ DSL imperativo de dominio específico para describir misiones de vuelo y control
 | `NUMERO_ENTERO` | `10`, `18` | Literales enteros |
 | `NUMERO_REAL` | `3.5`, `18.0`, `12.5` | Literales reales |
 | `CADENA` | `"Entrega completada"` | Mensajes |
+| `BOOLEANO` | `verdadero`, `falso` | Literales lógicos |
 | `OPERADOR` | `<`, `>=`, `==`, `+` | Comparación y aritmética |
+| `OPERADOR_LOGICO` | `y`, `o`, `no` | Conjunción, disyunción y negación |
 | `DELIMITADOR` | `(` `)` `,` | Agrupación y parámetros |
 
 ## 4. Palabras clave (reservadas)
@@ -51,14 +53,17 @@ disyuncion      = conjuncion { "o" conjuncion } ;
 conjuncion      = negacion { "y" negacion } ;
 negacion        = [ "no" ] comparacion ;
 comparacion     = expresion comparador expresion
-                | "verdadero" | "falso" ;
+                | booleano ;
 comparador      = "<" | ">" | "<=" | ">=" | "==" | "!=" ;
 
 expresion       = termino { ("+" | "-") termino } ;
 termino         = factor { ("*" | "/" | "%") factor } ;
-factor          = numero | identificador | sensor | cadena | "(" expresion ")" ;
+factor          = [ "-" ] primario ;
+primario        = numero | identificador | sensor | cadena | booleano
+                | "(" expresion ")" ;
 sensor          = ("leer_altitud" | "leer_bateria" | "distancia_obstaculo") "(" ")" ;
 
+booleano        = "verdadero" | "falso" ;
 numero          = entero | real ;
 identificador   = letra { letra | digito | "_" } ;
 ```
@@ -79,3 +84,25 @@ identificador   = letra { letra | digito | "_" } ;
 2. **Contingencias explícitas**: si falla una condición crítica, se aborta/retorna y se aterriza.
 3. **Estado final seguro**: todo plan (nominal o alternativo) termina con `aterrizar_seguro()` y motores desarmados.
 4. **Legibilidad**: nombres en español cercanos al dominio operativo.
+
+## 8. Escenarios completos
+- `escenario_a_evasion.dsl`: evasión de obstáculos a menos de **3.5 m** y retorno si la batería cae por debajo del **18 %**. Usa `sino_si`, `mientras` y un límite de pasos para evitar bucles infinitos.
+- `escenario_b_entrega.dsl`: misión de entrega a `(destino_x, destino_y, altitud_objetivo)` con plan alternativo seguro si falla el pre-vuelo. Usa `liberar_carga()` y garantiza motores desarmados al final.
+
+**Nota sobre indentación:** la indentación es convencional (legibilidad); los bloques se delimitan por palabras clave (`fin_si`, `fin_mientras`, `fin_mision`). El lexer descarta espacios, tabulaciones y comentarios. Esto diferencia al DSL de Python, donde la indentación sí genera tokens `INDENT`/`DEDENT`.
+
+## 9. Validación automática de la gramática
+El script `validar_gramatica.py` tokeniza ambos escenarios y aplica un parser recursivo descendente basado en esta EBNF:
+
+```bash
+python validar_gramatica.py escenario_a_evasion.dsl escenario_b_entrega.dsl
+```
+
+Salida esperada:
+```text
+Validando escenario_a_evasion.dsl ...
+  OK  escenario_a_evasion.dsl: misión "Evasion_Obstaculos_Escenario_A" válida
+Validando escenario_b_entrega.dsl ...
+  OK  escenario_b_entrega.dsl: misión "Entrega_Paquete_Escenario_B" válida
+Todos los escenarios son sintácticamente válidos.
+```

@@ -1,0 +1,29 @@
+name: Mojo N=600 benchmark
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mojo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pixi
+        run: |
+          curl -fsSL https://pixi.sh/install.sh | bash
+          echo "$HOME/.pixi/bin" >> "$GITHUB_PATH"
+
+      - name: Build and run Mojo benchmark
+        working-directory: TEMA2/02_Benchmarking/Mojo
+        run: |
+          pixi run build
+          /usr/bin/time -v ./benchmark_n600 2>&1 | tee resultado_mojo_n600.txt
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: mojo-n600-result
+          path: TEMA2/02_Benchmarking/Mojo/resultado_mojo_n600.txt

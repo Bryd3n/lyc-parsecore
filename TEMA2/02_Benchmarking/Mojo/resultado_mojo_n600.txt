@@ -1,0 +1,37 @@
+=== BENCHMARKING ACTIVIDAD II: MOJO (MLIR + LLVM) ===
+Algoritmo: Multiplicacion de Matrices Densas 600x600 (Float64)
+Repeticiones: 3
+Inicializacion: A=((i*1+j)%100)*0.01; B=((i*2+j)%100)*0.01
+------------------------------------------------------
+Ejecucion 1: 70.222033 ms | Checksum (Traza): 88209.00000000003
+Ejecucion 2: 66.152759 ms | Checksum (Traza): 88209.00000000003
+Ejecucion 3: 65.182291 ms | Checksum (Traza): 88209.00000000003
+------------------------------------------------------
+Tiempo promedio: 67.18569433333334 ms
+Tiempo minimo:   65.182291 ms
+Tiempo maximo:   70.222033 ms
+Memoria base de estructuras (3 buffers Float64): 8.23974609375 MB
+Checksum final (Traza): 88209.00000000003
+	Command being timed: "./benchmark_n600"
+	User time (seconds): 0.20
+	System time (seconds): 0.00
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 19496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3183
+	Voluntary context switches: 22
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
