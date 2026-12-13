@@ -21,7 +21,7 @@ $Comandos = @{
         Check   = { Get-Command python -ErrorAction SilentlyContinue }
         Run     = {
             if (Test-Path "benchmark_matrices.py") {
-                python benchmark_matrices.py
+                python benchmark_matrices.py --n 600 --reps 3
             } else {
                 Write-Host "[AVISO] Falta crear Python\benchmark_matrices.py" -ForegroundColor Yellow
             }
@@ -33,11 +33,10 @@ $Comandos = @{
         Carpeta = Join-Path $BaseDir "R"
         Check   = {
             $cmd = Get-Command Rscript -ErrorAction SilentlyContinue
-            if (-not $cmd) {
-                $rBins = Get-ChildItem "C:\Program Files\R\*\bin\Rscript.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
-                if ($rBins) { return $rBins.FullName }
-            }
-            return $cmd
+            if ($cmd) { return $cmd }
+            $rBins = Get-ChildItem "C:\Program Files\R\*\bin\Rscript.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+            if ($rBins) { return $rBins.FullName }
+            return $null
         }
         Run     = {
             $rExe = (Get-Command Rscript -ErrorAction SilentlyContinue).Source
@@ -45,7 +44,7 @@ $Comandos = @{
                 $rExe = (Get-ChildItem "C:\Program Files\R\*\bin\Rscript.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1).FullName
             }
             if (Test-Path "benchmark_matrices.R") {
-                & $rExe benchmark_matrices.R
+                & $rExe --vanilla benchmark_matrices.R 600 3
             } else {
                 Write-Host "[AVISO] Falta crear R\benchmark_matrices.R" -ForegroundColor Yellow
             }
@@ -61,11 +60,15 @@ $Comandos = @{
             return $null
         }
         Run     = {
-            if (Test-Path "benchmark_matrices.mojo") {
-                $wslPath = "/mnt/c/Users/bc151/Documents/UNIVERSIDAD/Semestre VII/Lenguajes y Compiladores/02_Temas_y_Proyectos/Tema 2/02_Benchmarking/Mojo"
-                wsl bash -lc "cd '$wslPath' && (mojo run benchmark_matrices.mojo || ~/.pixi/bin/pixi run mojo run benchmark_matrices.mojo)"
+            if (Test-Path "benchmark_n600.mojo") {
+                # Traduce la carpeta actual (Windows) a su ruta WSL /mnt/<unidad>/...
+                $dir   = (Get-Location).Path
+                $drive = $dir.Substring(0, 1).ToLower()
+                $rest  = ($dir.Substring(2) -replace '\\', '/')
+                $wslPath = "/mnt/$drive$rest"
+                wsl bash -lc "cd '$wslPath' && (mojo run benchmark_n600.mojo || ~/.pixi/bin/pixi run benchmark)"
             } else {
-                Write-Host "[AVISO] Falta crear Mojo\benchmark_matrices.mojo" -ForegroundColor Yellow
+                Write-Host "[AVISO] Falta crear Mojo\benchmark_n600.mojo" -ForegroundColor Yellow
             }
         }
         Install = "wsl --install -d Ubuntu  (y luego instalar pixi + mojo dentro de Ubuntu)"

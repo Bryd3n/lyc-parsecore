@@ -24,7 +24,7 @@
 **Ciudad Guayana, diciembre de 2026**  
 **Repositorio Oficial:** [https://github.com/Bryd3n/lyc-parsecore](https://github.com/Bryd3n/lyc-parsecore)
 
-> **Estado del borrador:** Secciones teóricas (Actividad I), análisis morfológico/sintáctico (Actividad II) y diseño formal del DSL **AERO-PC** con Escenarios A y B (Actividad III) redactados y validados. El benchmarking integra **Rust** y **Python** a $N=600$ en la máquina de referencia, y **Mojo** a $N=600$ como validación con el runtime oficial 1.2.0. **GNU R** permanece como `[PENDIENTE]` hasta que Eliseo Meneses, responsable del lenguaje, suba su implementación.
+> **Estado (11/12/2026):** Informe final integrado. La Actividad I desarrolla los cinco paradigmas y la convergencia multiparadigma; la Actividad II ejecuta el protocolo común de matrices $600 \times 600$ en **R, Python, Rust y Mojo**, con mediciones homogéneas de R, Python y Rust en la máquina de validación y una validación independiente de Mojo; la Actividad III especifica **AERO-PC** y valida los dos escenarios con `validar_gramatica.py`. El repositorio incluye código fuente, resultados crudos, READMEs de reproducción y guiones de defensa actualizados.
 
 ---
 
@@ -36,13 +36,13 @@
    - [3.2. Actividad II: Estudio Morfológico, Sintáctico y Benchmarking en Procesamiento Intensivo](#32-actividad-ii-estudio-morfológico-sintáctico-y-benchmarking-en-procesamiento-intensivo)
    - [3.3. Actividad III: Diseño del DSL "AERO-PC" para Sistemas Ciberfísicos de Vuelo y Control de Drones](#33-actividad-iii-diseño-del-dsl-aero-pc-para-sistemas-ciberfísicos-de-vuelo-y-control-de-drones)
 4. [Conclusiones](#4-conclusiones)
-5. [Referencias Bibliográficas](#5-referencias-bibliográficas)
+5. [Referencias Bibliográficas](#referencias)
 
 ---
 
 ## 1. Resumen Académico
 
-El presente informe analiza los lenguajes de programación como sistemas de ingeniería formalmente diseñados, evaluando cómo sus paradigmas, estructuras morfológicas y reglas sintácticas condicionan la eficiencia computacional y la seguridad operativa. A partir de una revisión crítica de los cinco paradigmas fundamentales —Imperativo/Estructural, Orientado a Objetos, Funcional, Lógico/Declarativo y Concurrente/Actores— se documenta la convergencia multiparadigma en entornos contemporáneos. En el plano empírico, se realiza un estudio léxico, sintáctico y de rendimiento entre **R**, **Python**, **Rust** y **Mojo** mediante un algoritmo único de procesamiento intensivo: la multiplicación de matrices densas de $600 \times 600$ en punto flotante de 64 bits ($216{,}000{,}000$ operaciones $O(N^3)$) utilizando exclusivamente estructuras nativas y sin bibliotecas externas en C. En la máquina de referencia (Intel Core i5-13420H, 16 GB RAM, Windows 11), **Rust** (`--release`, LLVM) promedió **39.614 ms** con **8.240 MB** base y **Python 3.12** (CPython) **12.709.750 ms** con **75.145 MB** de pico; ambos dieron la traza `88209.000000`, y Rust resultó ~321 veces más rápido que Python. **R** queda pendiente de la entrega de su responsable. **Mojo** se ajustó a $N=600$ y se validó con el runtime oficial 1.2.0: **67.186 ms** con checksum equivalente. Finalmente, se especifica formalmente **AERO-PC**, un Lenguaje de Dominio Específico (DSL) imperativo en español orientado a sistemas ciberfísicos de vuelo y control de drones, definiendo su alfabeto, tokens, gramática EBNF y dos programas completos para evasión dinámica de obstáculos con gestión crítica de batería (Escenario A) y misiones de entrega con plan alternativo seguro (Escenario B).
+El presente informe analiza los lenguajes de programación como sistemas de ingeniería formalmente diseñados, evaluando cómo sus paradigmas, estructuras morfológicas y reglas sintácticas condicionan la eficiencia computacional y la seguridad operativa. A partir de una revisión crítica de los cinco paradigmas fundamentales —Imperativo/Estructural, Orientado a Objetos, Funcional, Lógico/Declarativo y Concurrente/Actores— se documenta la convergencia multiparadigma en entornos contemporáneos. En el plano empírico se compara el rendimiento de **R**, **Python**, **Rust** y **Mojo** con un algoritmo único: la multiplicación de matrices densas de $600 \times 600$ en punto flotante de 64 bits ($216{,}000{,}000$ operaciones $O(N^3)$), sin bibliotecas externas. En una validación homogénea sobre Intel Core i3-4130 (8 GB RAM, Windows 10), **R 4.6.2** promedió **42.246,667 ms**, **Python 3.14.5** **43.918,816 ms** y **Rust 1.100.1** **116,251 ms**; R y Python quedaron dentro del 4 %, mientras Rust resultó ~363–378 veces más rápido. En la máquina de referencia Intel Core i5-13420H, Rust promedió **39,614 ms** y Python **12.709,750 ms** (~321 veces). **Mojo 1.2.0**, validado en GitHub Actions, promedió **67,186 ms**. Los cuatro entornos reportaron la traza `88209.000000` (Mojo con error de punto flotante), confirmando la equivalencia matemática. Finalmente, se especifica **AERO-PC**, un Lenguaje de Dominio Específico imperativo en español para drones, con alfabeto, tokens, gramática EBNF y dos programas validados: evasión de obstáculos (Escenario A) y entrega con plan alternativo seguro (Escenario B).
 
 ---
 
@@ -67,7 +67,7 @@ Analizar la eficiencia estructural del software moderno exige conectar estos niv
 #### 3.1.1. Análisis Crítico de los Cinco Paradigmas Fundamentales
 
 1. **Paradigma Imperativo / Estructural:**  
-   Se fundamenta en la arquitectura Von Neumann, concibiendo el cómputo como una secuencia ordenada de sentencias que transforman explícitamente el estado global o local almacenado en memoria. Su núcleo operativo descansa en la **secuenciación de instrucciones**, la selección condicional, la iteración controlada y la **mutabilidad directa de celdas de memoria**. Aunque esta cercanía con el modelo físico del hardware habilita un control milimétrico sobre la localidad de caché y el rendimiento bruto, la proliferación de **efectos secundarios** (*side effects*) dificulta el razonamiento modular y vuelve frágil la ejecución concurrente cuando múltiples rutinas mutan un mismo estado compartido.
+   Se fundamenta en la arquitectura Von Neumann, concibiendo el cómputo como una secuencia ordenada de sentencias que transforman explícitamente el estado global o local almacenado en memoria (Sebesta, 2019). Su núcleo operativo descansa en la **secuenciación de instrucciones**, la selección condicional, la iteración controlada y la **mutabilidad directa de celdas de memoria**. Aunque esta cercanía con el modelo físico del hardware habilita un control milimétrico sobre la localidad de caché y el rendimiento bruto, la proliferación de **efectos secundarios** (*side effects*) dificulta el razonamiento modular y vuelve frágil la ejecución concurrente cuando múltiples rutinas mutan un mismo estado compartido.
 
 2. **Paradigma Orientado a Objetos (POO):**  
    Evoluciona sobre el control imperativo organizando el software en unidades autónomas (objetos) que acoplan estado interno y comportamiento en una misma abstracción. El **encapsulamiento** oculta los detalles de representación tras interfaces públicas, protegiendo las invariantes de los datos, mientras el **polimorfismo** (mediante enlace dinámico por *vtables* o despacho estático por genéricos/rasgos) permite tratar entidades heterogéneas bajo un contrato común. Un debate arquitectónico central en la POO contemporánea es la tensión entre **herencia vs. composición**: las jerarquías profundas de herencia introducen acoplamiento rígido (*problema de la clase base frágil*), por lo que lenguajes modernos como Rust o Go reemplazan la herencia de implementación por la **composición explícita** de estructuras (`struct`) y contratos de comportamiento (`trait` / `interface`).
@@ -79,9 +79,12 @@ Analizar la eficiencia estructural del software moderno exige conectar estos niv
    Desplaza el foco del *"cómo"* calcular hacia el *"qué"* relaciones deben cumplirse. El programador declara hechos y reglas mediante **cláusulas de Horn** en lógica de predicados de primer orden (como en Prolog), logrando una **abstracción total del flujo de control**. El motor de ejecución resuelve consultas aplicando **unificación** (emparejamiento estructural bidireccional de términos y variables lógicas) y **resolución SLD** con retroceso automático (*backtracking*). Si bien ofrece una concisión extraordinaria en motores de inferencia, verificación de restricciones y resolución simbólica, el espacio de búsqueda exponencial obliga al diseñador a cuidar el orden de las cláusulas y utilizar mecanismos de poda para evitar degradación del rendimiento.
 
 5. **Paradigma Concurrente y Basado en Actores (Emergente):**  
-   Surge para superar las limitaciones del paralelismo clásico basado en memoria compartida y cerrojos (*mutex/semaphores*), altamente propenso a condiciones de carrera (*data races*) y bloqueos mutuos (*deadlocks*). En el **Modelo de Actores** (popularizado por Erlang/BEAM y Akka), cada actor es una entidad computacional ligera con **aislamiento estricto de estado** (nada se comparte) que interactúa exclusivamente mediante **paso de mensajes asíncrono** hacia buzones (*mailboxes*). De forma complementaria, lenguajes modernos de sistemas como Rust incorporan la **mitigación de condiciones de carrera a nivel de diseño lingüístico**: mediante su sistema de propiedad (*ownership*) y los rasgos de tipos `Send` y `Sync`, el compilador impide en tiempo de compilación que dos hilos accedan concurrentemente a una misma referencia mutable sin sincronización verificada.
+   Surge para superar las limitaciones del paralelismo clásico basado en memoria compartida y cerrojos (*mutex/semaphores*), altamente propenso a condiciones de carrera (*data races*) y bloqueos mutuos (*deadlocks*). En el **Modelo de Actores** (popularizado por Erlang/BEAM y Akka), cada actor es una entidad computacional ligera con **aislamiento estricto de estado** (nada se comparte) que interactúa exclusivamente mediante **paso de mensajes asíncrono** hacia buzones (*mailboxes*) (Armstrong, 2013). De forma complementaria, lenguajes modernos de sistemas como Rust incorporan la **mitigación de condiciones de carrera a nivel de diseño lingüístico**: mediante su sistema de propiedad (*ownership*) y los rasgos de tipos `Send` y `Sync`, el compilador impide en tiempo de compilación que dos hilos accedan concurrentemente a una misma referencia mutable sin sincronización verificada (Klabnik & Nichols, 2023).
 
 #### 3.1.2. Matriz Descriptiva de Paradigmas
+
+**Tabla 1**  
+*Matriz descriptiva de los cinco paradigmas fundamentales*
 
 | Paradigma | Unidad Fundamental y Abstracción | Gestión de Estado y Memoria | Mecanismo de Control y Ejecución | Fortalezas de Ingeniería | Riesgos o Compromisos Técnicos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -91,14 +94,16 @@ Analizar la eficiencia estructural del software moderno exige conectar estos niv
 | **Lógico / Declarativo** | Hechos, predicados y cláusulas de Horn | Variables lógicas de asignación única por unificación | Motor de inferencia (unificación + resolución + *backtracking*) | Expresividad declarativa extrema; cero gestión manual del flujo | Complejidad temporal impredecible si el árbol de búsqueda crece sin poda |
 | **Concurrente / Actores** | Actores aislados o tareas con canales tipados | Estado estrictamente privado o propiedad transferida (*ownership*) | Paso de mensajes asíncrono o verificación estática (`Send`/`Sync`) | Escalabilidad multinúcleo/distribuida y tolerancia a fallos | Latencia de serialización/mensajería o complejidad en reglas de préstamo |
 
+*Nota.* Elaboración propia a partir de Sebesta (2019) y Armstrong (2013).
+
 #### 3.1.3. Análisis Crítico de la Convergencia Multiparadigma
 
 La evolución de la industria del software ha demostrado que los paradigmas puros o dogmáticos resultan insuficientes frente a sistemas contemporáneos que exigen simultáneamente productividad de desarrollo, seguridad de memoria y máximo aprovechamiento de arquitecturas multinúcleo. Por ello, los lenguajes modernos adoptan una **convergencia multiparadigma pragmática**:
 
-* **Rust** conserva el rendimiento y la disposición contigua de memoria del paradigma imperativo de sistemas, pero adopta pilares funcionales decisivos (variables inmutables por defecto con `let`, cierres/*closures*, iteradores perezosos de costo cero y coincidencia de patrones `match`), reemplaza la herencia de POO por composición mediante `struct` + `trait` y eleva la seguridad concurrente al sistema estático de tipos.
-* **Mojo** combina la ergonomía imperativa y orientada a objetos heredada de la sintaxis de Python con funciones estrictas verificadas estáticamente (`fn` en versiones 24.x / `def` tipado con `imm`/`mut` en Mojo 1.x), tipos por valor (`struct`) y primitivas vectoriales SIMD compiladas sobre MLIR y LLVM.
-* **Python** permite programar de manera imperativa secuencial, estructurar sistemas complejos con POO dinámica (todo valor es un objeto en heap) e incorporar modismos funcionales (`lambda`, comprensiones, generadores con evaluación perezosa mediante `yield`).
-* **GNU R** fusiona la escritura imperativa de scripts analíticos con un núcleo profundamente funcional y vectorizado (evaluación perezosa de argumentos mediante promesas, funciones de orden superior tipo `apply`) y tres sistemas de objetos orientados al dominio estadístico (S3, S4 y R6).
+* **Rust** conserva el rendimiento y la disposición contigua de memoria del paradigma imperativo de sistemas, pero adopta pilares funcionales decisivos (variables inmutables por defecto con `let`, cierres/*closures*, iteradores perezosos de costo cero y coincidencia de patrones `match`), reemplaza la herencia de POO por composición mediante `struct` + `trait` y eleva la seguridad concurrente al sistema estático de tipos (Klabnik & Nichols, 2023).
+* **Mojo** combina la ergonomía imperativa y orientada a objetos heredada de la sintaxis de Python con funciones estrictas verificadas estáticamente (`fn` en versiones 24.x / `def` tipado con `imm`/`mut` en Mojo 1.x), tipos por valor (`struct`) y primitivas vectoriales SIMD compiladas sobre MLIR y LLVM (Modular Inc., 2026).
+* **Python** permite programar de manera imperativa secuencial, estructurar sistemas complejos con POO dinámica (todo valor es un objeto en heap) e incorporar modismos funcionales (`lambda`, comprensiones, generadores con evaluación perezosa mediante `yield`) (Python Software Foundation, 2024).
+* **GNU R** fusiona la escritura imperativa de scripts analíticos con un núcleo profundamente funcional y vectorizado (evaluación perezosa de argumentos mediante promesas, funciones de orden superior tipo `apply`) y tres sistemas de objetos orientados al dominio estadístico (S3, S4 y R6) (R Core Team, 2025).
 
 En síntesis, la convergencia actual confirma una sinergia clara: **la inmutabilidad y el tipado declarativo heredados del paradigma funcional facilitan al compilador analizar dependencias y optimizar código, mientras que el control imperativo sobre el layout de memoria maximiza el desempeño físico en la CPU.**
 
@@ -113,11 +118,14 @@ En síntesis, la convergencia actual confirma una sinergia clara: **la inmutabil
 1. **GNU R:** Entorno interpretado orientado a la computación estadística y visualización científica. Opera sobre una máquina virtual de bytecode (a partir de R 3.x con compilación JIT interna), tratando vectores y matrices como estructuras de primera clase. Aunque resulta sumamente expresivo mediante operaciones vectorizadas implementadas en C/Fortran, sufre penalizaciones notables cuando se ejecutan bucles escalares explícitos en código R puro.
 2. **Python (CPython):** Lenguaje interpretado de propósito general cuya implementación de referencia compila el código fuente a *bytecode* ejecutado por la CPython VM. Su tipado dinámico obliga a resolver atributos y tipos en tiempo de ejecución mediante punteros a `PyObject`, mientras que el **GIL (Global Interpreter Lock)** impide que múltiples hilos ejecuten *bytecode* Python simultáneamente en un mismo proceso, limitando el paralelismo CPU-bound en Python puro.
 3. **Rust (Edición 2021):** Lenguaje compilado de sistemas diseñado para ofrecer seguridad de memoria sin recolector de basura (*Garbage Collector*). Su compilador (`rustc`) verifica estáticamente las reglas de propiedad (*ownership*) y préstamo (*borrowing*) antes de transferir una representación intermedia limpia al *backend* **LLVM**, generando binarios nativos altamente optimizados.
-4. **Mojo:** Lenguaje moderno orientado a sistemas e inteligencia artificial que unifica la legibilidad sintáctica de Python con control de memoria sin GC y compilación nativa. A diferencia de CPython, Mojo emplea una cadena **MLIR (Multi-Level Intermediate Representation) + LLVM**, eliminando el intérprete y el GIL para transformar bucles numéricos y estructuras `struct` en código máquina vectorizado.
+4. **Mojo:** Lenguaje moderno orientado a sistemas e inteligencia artificial que unifica la legibilidad sintáctica de Python con control de memoria sin GC y compilación nativa. A diferencia de CPython, Mojo emplea una cadena **MLIR (Multi-Level Intermediate Representation) + LLVM**, eliminando el intérprete y el GIL para transformar bucles numéricos y estructuras `struct` en código máquina vectorizado (Lattner et al., 2021).
 
 #### 3.2.2. Análisis Morfológico (Léxico) Comparativo
 
-En el análisis léxico, cada uno de los cuatro lenguajes toma decisiones diferenciadas respecto al conjunto de palabras reservadas, la identificación de bloques y el formato de literales:
+En el análisis léxico, cada uno de los cuatro lenguajes toma decisiones diferenciadas respecto al conjunto de palabras reservadas, la identificación de bloques y el formato de literales (Aho et al., 2006):
+
+**Tabla 2**  
+*Análisis morfológico (léxico) comparativo de R, Python, Rust y Mojo*
 
 | Dimensión Léxica | GNU R | Python (CPython) | Rust | Mojo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -127,7 +135,9 @@ En el análisis léxico, cada uno de los cuatro lenguajes toma decisiones difere
 | **Delimitadores de bloque** | Llaves explícitas `{ }` | **Indentación significativa** (tokens léxicos `INDENT` / `DEDENT`) | Llaves explícitas `{ }` y terminador `;` obligatorio en sentencias | **Indentación significativa** (`INDENT` / `DEDENT`, heredada de Python) |
 | **Operador de asignación y comentarios** | `<-` (canónico), `=`; comentarios con `#` | `=`; comentarios con `#` | `=`, expresiones sin `;` como retorno; comentarios `//` y `/* */` | `=`; comentarios con `#` |
 
-Un aspecto crucial desde la teoría de compiladores es que **la tokenización léxica en lenguajes formales es determinística mediante Autómatas Finitos Deterministas (AFD)** y no equivale a la tokenización estadística por subpalabras (*BPE/WordPiece*) utilizada por los Modelos de Lenguaje Grande (LLMs). En lenguajes como Python y Mojo, el *lexer* debe además mantener una pila auxiliar de niveles de indentación para emitir tokens sintéticos `INDENT` y `DEDENT`, mientras que en Rust y R los espacios en blanco y saltos de línea son ignorados tras separar lexemas, delegando enteramente la delimitación jerárquica a las llaves `{ }`.
+*Nota.* Elaboración propia a partir de la documentación oficial de cada lenguaje (Python Software Foundation, 2024; R Core Team, 2025; Klabnik & Nichols, 2023; Modular Inc., 2026).
+
+Un aspecto crucial desde la teoría de compiladores es que **la tokenización léxica en lenguajes formales es determinística mediante Autómatas Finitos Deterministas (AFD)** y no equivale a la tokenización estadística por subpalabras (*BPE/WordPiece*) utilizada por los Modelos de Lenguaje Grande (LLMs). En lenguajes como Python y Mojo, el *lexer* debe además mantener una pila auxiliar de niveles de indentación para emitir tokens sintéticos `INDENT` y `DEDENT`, mientras que en Rust y R los espacios en blanco y saltos de línea son ignorados tras separar lexemas, delegando enteramente la delimitación jerárquica a las llaves `{ }` (Aho et al., 2006).
 
 #### 3.2.3. Análisis Sintáctico Formal (Notación EBNF de Estructuras Esenciales)
 
@@ -177,7 +187,9 @@ Para garantizar una comparación empírica rigurosa sin sesgos de bibliotecas ex
 * **Inicialización determinista:** $A[i, j] = ((i \times 1 + j) \bmod 100) \times 0.01$ y $B[i, j] = ((i \times 2 + j) \bmod 100) \times 0.01$ (en base 0).
 * **Optimización algorítmica común:** Orden de bucles **`i-k-j`** sobre almacenamiento contiguo *row-major* para maximizar aciertos en memoria caché L1/L2.
 * **Control contra *Dead Code Elimination* (DCE):** Cálculo de la traza $\sum_{i=0}^{N-1} C[i, i]$ impresa en pantalla como *checksum* matemático de validación (`88209.000000`), obligando al compilador nativo a ejecutar íntegramente el producto matricial.
-* **Hardware y Entorno de Referencia (Rust y Python):** Procesador **13th Gen Intel(R) Core(TM) i5-13420H**, **16 GB RAM (15.71 GB utilizables)**, sistema operativo **Microsoft Windows 11 Home** (promedio de 3 ejecuciones por lenguaje). La validación de Mojo se reporta por separado con su runtime oficial 1.2.0.
+* **Máquina de referencia original (i5):** Procesador **13th Gen Intel(R) Core(TM) i5-13420H**, **16 GB RAM (15.71 GB utilizables)**, sistema operativo **Microsoft Windows 11 Home**; Rust con LLVM `--release` y CPython 3.12.2. Conserva las mediciones originales del equipo (Tabla 4).
+* **Máquina de validación homogénea (i3):** Procesador **Intel(R) Core(TM) i3-4130** (2 núcleos, 4 hilos, 3.40 GHz), **8 GB RAM**, sistema operativo **Microsoft Windows 10 Enterprise LTSC**; **GNU R 4.6.2**, **CPython 3.14.5** y **rustc 1.100.1**. R, Python y Rust se ejecutaron con el mismo protocolo, el mismo $N=600$ y tres repeticiones (Tabla 3).
+* **Validación de Mojo:** runtime oficial **Mojo 1.2.0** en un *runner* `ubuntu-latest` de GitHub Actions. Se reporta por separado porque no comparte hardware con las dos máquinas anteriores (Tabla 5).
 
 ##### Código Fuente Analizado — Rust (`TEMA2/02_Benchmarking/Rust/src/main.rs`)
 
@@ -219,32 +231,92 @@ def multiplicar_matrices(a: list[float], b: list[float], n: int) -> list[float]:
 
 La implementación de Python respeta el protocolo común: listas planas *row-major*, orden `i-k-j`, inicialización determinista y traza como *checksum*. Cada elemento de la lista es una referencia a un objeto `PyFloatObject`, de modo que el costo de memoria y el despacho de *bytecode* son mucho mayores que en Rust. El GIL no se ejerce con un solo hilo, pero impide paralelizar el bucle con `threading`.
 
+##### Código Fuente Analizado — GNU R (`TEMA2/02_Benchmarking/R/benchmark_matrices.R`, aporte de Eliseo Meneses)
+
+```r
+multiplicar_escalar <- function(a, b, n) {
+  c <- numeric(n * n)
+  for (i in 0:(n - 1L)) {
+    fi <- i * n
+    for (k in 0:(n - 1L)) {
+      aik <- a[fi + k + 1L]          # R indexa desde 1
+      fk  <- k * n
+      for (j in 0:(n - 1L)) {
+        idx <- fi + j + 1L
+        c[idx] <- c[idx] + aik * b[fk + j + 1L]
+      }
+    }
+  }
+  c
+}
+multiplicar_escalar <- compiler::cmpfun(multiplicar_escalar)
+invisible(compiler::enableJIT(3))
+```
+
+La implementación de R reproduce el mismo triple bucle `i-k-j`, pero debe traducir los índices base 0 del protocolo a la indexación base 1 del lenguaje (`+ 1L`). El vector `numeric(n * n)` es contiguo y tipado como `double`, por lo que el costo de memoria es bajo; sin embargo, cada iteración pasa por el intérprete de R. Para reducir esa sobrecarga se usa `compiler::cmpfun()` y `compiler::enableJIT(3)`, que compilan las funciones a bytecode y activan la compilación JIT de los bucles. Esa decisión es legítima —forma parte del entorno R— y explica por qué R queda cerca de CPython en la medición homogénea.
+
 ##### Código Fuente Analizado — Mojo (Aporte de Luis Rojas, ajustado a N=600)
 
 El código aportado por Luis Rojas en `TEMA2/02_Benchmarking/Mojo/` implementa el mismo triple bucle `i-k-j` en dos variantes compatibles: una variante histórica con `fn` para **Mojo 24.3.0** (`benchmark_matriz_legacy_fn.mojo`) y una variante actualizada con `def` + tipado estático + `imm`/`mut` para **Mojo 1.2.0+** (`benchmark_matriz.mojo`), ya que en Mojo 1.x la palabra clave `fn` fue unificada dentro de `def`. La versión 1.2 utiliza `unsafe_ptr()` y `@always_inline` en el bucle interno para eliminar chequeos de límites repetitivos sobre `List[Float64]`. Para el protocolo común se añadió `benchmark_n600.mojo`, que fija $N=600$, aplica la inicialización acordada y calcula la traza $\sum C[i,i]$. Los resultados de la validación con el runtime oficial 1.2.0 se detallan en la sección 3.2.6.
 
 #### 3.2.5. Tabla Comparativa de Benchmarking y Discusión Técnica
 
-| Lenguaje de Programación | Paradigma Dominante | Mecanismo de Ejecución y Compilación | Tiempo de Ejecución Promedio (ms) | Consumo de Memoria Pico / Base (MB) |
-| :--- | :--- | :--- | ---: | ---: |
-| **GNU R** | Imperativo, Funcional vectorizado, OO | Interpretado / Bytecode VM (GNU R 4.x) | `[PENDIENTE]` *(entrega de R no disponible)* | `[PENDIENTE]` |
-| **Python** | Multiparadigma (OO, Imperativo, Funcional) | Interpretado (CPython 3.12 VM + GIL) | **12.709.750** *(3 corridas: 13.073.520 / 12.342.648 / 12.713.083 ms; traza `88209.000000`)* | **75.145** *(pico real del proceso; 8.240 base)* |
-| **Rust** | Multiparadigma (Imperativo, Funcional, Sistemas) | Compilación Nativa (LLVM `opt-level = 3`, LTO) | **39.614** *(3 corridas: 40.169 / 38.796 / 39.876 ms; traza `88209.000000`)* | **8.240** *(3 buffers contiguos `f64`; base teórica)* |
+La Tabla 3 presenta la comparación homogénea ejecutada en la máquina de validación (i3-4130), donde R, Python y Rust compartieron hardware, sistema operativo y protocolo. La Tabla 4 conserva la medición de referencia original (i5-13420H) y la Tabla 5 resume la validación independiente de Mojo.
+
+**Tabla 3**  
+*Benchmarking homogéneo del protocolo común $N=600$ en la máquina de validación (Intel Core i3-4130)*
+
+| Lenguaje | Paradigma dominante | Mecanismo de ejecución | Tiempo promedio (ms) | Memoria reportada (MB) | Checksum |
+| :--- | :--- | :--- | ---: | ---: | ---: |
+| **GNU R 4.6.2** | Imperativo, funcional vectorizado, OO | Intérprete + bytecode/JIT (`compiler::cmpfun`) | **42.246,667** (42.280 / 42.920 / 41.540) | **58,800** (heap máximo de R) | `88209.000000` |
+| **Python 3.14.5** | Multiparadigma (OO, imperativo, funcional) | CPython VM + GIL | **43.918,816** (43.794,533 / 44.465,115 / 43.496,800) | **73,820** (PeakWorkingSet) | `88209.000000` |
+| **Rust 1.100.1** | Multiparadigma (imperativo, funcional, sistemas) | LLVM `--release` (`opt-level = 3`, LTO) | **116,251** (119,797 / 106,579 / 122,376) | **8,240** (3 buffers `f64`) | `88209.000000` |
+
+*Nota.* Elaboración propia. Máquina: Intel Core i3-4130 (2 núcleos/4 hilos, 3.40 GHz), 8 GB RAM, Windows 10 Enterprise LTSC; R 4.6.2, CPython 3.14.5, rustc 1.100.1. Promedio de tres corridas. La memoria no es homogénea: R informa el máximo del heap de `gc()`, Python el pico del proceso y Rust la suma teórica de los tres buffers.
+
+**Tabla 4**  
+*Medición de referencia original del equipo (Intel Core i5-13420H)*
+
+| Lenguaje | Tiempo promedio (ms) | Memoria (MB) | Checksum |
+| :--- | ---: | ---: | ---: |
+| **Python 3.12.2** | **12.709,750** (13.073,520 / 12.342,648 / 12.713,083) | **75,145** (pico del proceso; 8,240 base) | `88209.000000` |
+| **Rust (LLVM `--release`)** | **39,614** (40,169 / 38,796 / 39,876) | **8,240** (3 buffers contiguos `f64`) | `88209.000000` |
+
+*Nota.* Medición original del equipo en Intel Core i5-13420H, 16 GB RAM (15.71 GB utilizables), Windows 11 Home. R no se ejecutó en esta máquina; por eso la comparación R–Python–Rust se realiza en la Tabla 3.
+
+**Tabla 5**  
+*Validación de Mojo 1.2.0 con el protocolo $N=600$ (runner GitHub Actions `ubuntu-latest`)*
+
+| Métrica | Valor |
+| :--- | ---: |
+| Ejecuciones | 70,222 / 66,153 / 65,182 ms |
+| **Promedio** | **67,186 ms** |
+| Memoria base (3 buffers `Float64`) | 8,240 MB |
+| Pico (Max RSS) | 19,04 MB |
+| Checksum | `88209.00000000003` |
+
+*Nota.* El *runner* `ubuntu-latest` de GitHub Actions no expone el modelo de CPU; por eso Mojo no se compara directamente con las filas i3/i5. Su valor es la validación del protocolo y del checksum en el runtime oficial 1.2.0.
 
 **Discusión Técnica de los Resultados:**
-Los resultados confirman que la representación estática y la compilación nativa dominan el cómputo intensivo. **Rust (39.614 ms; 8.240 MB base)** aprovecha el tipado `f64`/`usize`, los *slices* contiguos y el *backend* LLVM para auto-vectorizar el bucle `i-k-j` y liberar memoria sin GC; **Python (12.709.750 ms; 75.145 MB de pico)** queda ~321× por detrás porque cada iteración del bucle escalar pasa por *bytecode*, resolución dinámica de tipos y objetos en memoria. La fila R permanece pendiente hasta que su responsable entregue la implementación. Mojo, por su parte, se validó con el runtime oficial 1.2.0 y promedió 67.186 ms con una traza equivalente; su resultado se reporta como una validación independiente del protocolo.
 
-1. **Eliminación de sobrecarga dinámica:** Al conocer los tipos `f64` y `usize` en tiempo de compilación, el *frontend* entrega a LLVM una representación libre de *boxing*, resolución dinámica de métodos o conteo de referencias.
-2. **Vectorización y localidad de caché (`i-k-j`):** El recorrido lineal sobre `c[fila_c + j] += aik * b[fila_b + j]` permite que LLVM auto-vectorice el bucle más interno mediante instrucciones SIMD/AVX y aproveche la prebúsqueda por hardware (*hardware prefetching*).
-3. **Ausencia de pausas de Recolección de Basura (GC):** El *Borrow Checker* determina en compilación el punto exacto de liberación de `a`, `b` y `c`, manteniendo el uso de estructuras base en **8.240 MB** ($3 \times 600 \times 600 \times 8\text{ bytes}$) sin fragmentación.
-4. **Costo del intérprete:** En Python cada operación `+=` implica despacho de *bytecode*, comprobaciones de tipo y actualización de objetos; además, cada celda es un `PyFloatObject`. Esa es la causa inmediata de la brecha de dos órdenes de magnitud.
-5. **Mojo validado con el runtime 1.2.0:** Mojo promedió 67.186 ms con traza equivalente, lo que confirma que el protocolo $N=600$ funciona en su implementación nativa.
+En la máquina i3, **R (42.246,667 ms)** y **Python (43.918,816 ms)** quedaron prácticamente empatados: Python fue ~1,04 veces el tiempo de R (≈4 % más lento). Esto matiza la intuición de que R es siempre mucho más lento que Python en bucles escalares: con `compiler::cmpfun()` y JIT, R compila el bucle a bytecode y reduce parte del despacho, mientras Python sigue pagando el costo de `PyFloatObject`, la resolución dinámica de tipos y el bytecode. La diferencia entre ambos es pequeña frente a la brecha con Rust.
 
-**Limitación metodológica:** las cifras de memoria no son estrictamente homogéneas. Rust reporta la suma teórica de los tres *buffers* `f64`, Python el *peak working set* del proceso y Mojo el Max RSS reportado durante su validación; R queda pendiente. Para una comparación ideal los cuatro lenguajes deberían medirse con RSS en el mismo sistema operativo. Los tiempos de la tabla principal (Rust y Python) sí corresponden al mismo algoritmo, $N=600$, tres corridas y la misma máquina de referencia; Mojo se reporta como validación del protocolo.
+**Rust (116,251 ms)** fue **363,4 veces más rápido que R** y **377,8 veces más rápido que Python** en la misma i3. En la máquina de referencia i5, **Rust (39,614 ms)** fue **320,8 veces más rápido que Python (12.709,750 ms)**. La variación de los ratios entre máquinas se explica por la frecuencia, la caché y el número de núcleos; lo relevante es la consistencia cualitativa: la compilación nativa con LLVM domina el cómputo intensivo, mientras los entornos interpretados pagan una sobrecarga de dos órdenes de magnitud.
+
+1. **Eliminación de sobrecarga dinámica:** Al conocer los tipos `f64` y `usize` en tiempo de compilación, el *frontend* de Rust entrega a LLVM una representación libre de *boxing*, resolución dinámica de métodos o conteo de referencias (Klabnik & Nichols, 2023).
+2. **Vectorización y localidad de caché (`i-k-j`):** El recorrido lineal sobre `c[fila_c + j] += aik * b[fila_b + j]` permite que LLVM aplique vectorización SIMD/AVX y aproveche la prebúsqueda por hardware (*hardware prefetching*) (Aho et al., 2006).
+3. **Ausencia de pausas de recolección de basura (GC):** El *borrow checker* determina en compilación el punto exacto de liberación de `a`, `b` y `c`, manteniendo el uso de estructuras base en **8,240 MB** ($3 \times 600 \times 600 \times 8\text{ bytes}$) sin fragmentación.
+4. **Costo del intérprete en Python:** Cada operación `+=` implica despacho de *bytecode*, comprobaciones de tipo y actualización de objetos; además, cada celda es un `PyFloatObject`. Esa es la causa inmediata de la brecha de dos órdenes de magnitud (Python Software Foundation, 2024).
+5. **Costo del intérprete en R:** R también interpreta, pero `compiler::cmpfun()` y `enableJIT(3)` compilan las funciones y los bucles a bytecode; el vector `numeric()` es contiguo y `double`, lo que reduce el costo de memoria. Aun así, el despacho por iteración y la semántica dinámica impiden acercarse a Rust (R Core Team, 2025).
+6. **Mojo en un entorno distinto:** Mojo promedió 67,186 ms con traza equivalente, lo que confirma que el protocolo $N=600$ funciona en su implementación nativa; su comparación directa con las filas i3/i5 queda pendiente de ejecutarlo en el mismo hardware (Modular Inc., 2026).
+
+**Limitación metodológica:** las cifras de memoria no son estrictamente homogéneas. Rust reporta la suma teórica de los tres *buffers* `f64`, Python el *peak working set* del proceso, R el máximo del heap de `gc()` y Mojo el Max RSS. Además, Mojo se ejecutó en un *runner* CI distinto. Para una comparación ideal, los cuatro lenguajes deberían medirse con RSS en el mismo sistema operativo, con la misma frecuencia de CPU y las mismas condiciones de caché. Los tiempos de la Tabla 3 sí corresponden al mismo algoritmo, $N=600$, tres corridas y la misma máquina para R, Python y Rust; la Tabla 4 conserva la medición original de la i5 y la Tabla 5 la validación de Mojo.
+
+**Trazabilidad de cifras.** El repositorio conserva resultados históricos que no deben confundirse con la fila oficial del protocolo $N=600$: (a) la medición de Mojo de **43,7 ms** corresponde a la variante con `fn`, $N=512$, runtime 24.3.0 y 5 repeticiones, por lo que no es comparable con $N=600$; (b) la medición de Python de **18.252,247 ms** corresponde a Docker/WSL2 con CPython 3.12.16 y `--cpus=1`, y se conserva como verificación cruzada; (c) la relación ~475× usaba esos valores históricos y la referencia previa de Rust (38,401 ms), mientras que las filas oficiales usan 12.709,750 ms y 39,614 ms (~321×). Las cifras canónicas de este informe son las de las Tablas 3, 4 y 5.
 
 #### 3.2.6. Validación de Mojo con el Runtime 1.2.0
 
-Para el protocolo común se añadió `benchmark_n600.mojo`, que fija $N=600$, aplica la inicialización acordada y calcula la traza $\sum C[i,i]$. Con el runtime oficial Mojo 1.2.0 se obtuvieron **70.222 / 66.153 / 65.182 ms** (promedio **67.186 ms**), una memoria base de **8.240 MB** (tres buffers `Float64`) y un pico de **19.04 MB** (Max RSS). La traza final fue `88209.00000000003`, equivalente a la de Rust y Python dentro del error de punto flotante, lo que confirma que la implementación ejecuta el mismo producto matricial. El código y los resultados crudos están en `TEMA2/02_Benchmarking/Mojo/`.
+Para el protocolo común se añadió `benchmark_n600.mojo`, que fija $N=600$, aplica la inicialización acordada y calcula la traza $\sum C[i,i]$. Con el runtime oficial Mojo 1.2.0 se obtuvieron **70,222 / 66,153 / 65,182 ms** (promedio **67,186 ms**), una memoria base de **8,240 MB** (tres buffers `Float64`) y un pico de **19,04 MB** (Max RSS). La traza final fue `88209.00000000003`, equivalente a la de Rust y Python dentro del error de punto flotante, lo que confirma que la implementación ejecuta el mismo producto matricial. La corrida se ejecutó mediante el *workflow* `.github/workflows/mojo-benchmark.yml` sobre un *runner* `ubuntu-latest` de GitHub Actions, con Mojo 1.2.0 provisto por `pixi`; ese *runner* no expone el modelo de CPU ni la RAM en el resultado, por lo que se documenta como entorno CI y no como la máquina de referencia. La medición histórica de **43,7 ms** con `fn` corresponde a $N=512$, Mojo 24.3.0 y cinco repeticiones, y no forma parte de la Tabla 5. El código y los resultados crudos están en `TEMA2/02_Benchmarking/Mojo/`.
 
 ---
 
@@ -252,9 +324,9 @@ Para el protocolo común se añadió `benchmark_n600.mojo`, que fija $N=600$, ap
 
 #### 3.3.1. Identidad del Lenguaje y Subsistemas Físicos Modelados
 
-Se propone formalmente el lenguaje de dominio específico denominado **AERO-PC** (*ParseCore Aerial Operations DSL*), un lenguaje imperativo de alto nivel con sintaxis estructurada en español diseñado para la supervisión autónoma y la Interfaz Hombre-Máquina (HMI) de vehículos aéreos no tripulados (UAV).
+Se propone formalmente el lenguaje de dominio específico denominado **AERO-PC** (*ParseCore Aerial Operations DSL*), un lenguaje imperativo de alto nivel con sintaxis estructurada en español diseñado para la supervisión autónoma y la Interfaz Hombre-Máquina (HMI) de vehículos aéreos no tripulados (UAV). La decisión de restringir el vocabulario y la gramática a un dominio acotado sigue el principio de los Lenguajes de Dominio Específico: sacrificar generalidad para ganar legibilidad, validación y seguridad operativa (Fowler, 2010).
 
-**AERO-PC** abstrae de manera segura la interacción con cinco subsistemas físicos integrados en el *flight controller*:
+**AERO-PC** abstrae de manera segura la interacción con cinco subsistemas físicos integrados en el *flight controller*, en línea con la separación entre cómputo y proceso físico que caracteriza a los sistemas ciberfísicos (Lee, 2008):
 1. **Propulsión y Actuación de Vuelo:** Motores *brushless* (BLDC) y superficies de control para armado, despegue, desplazamiento vectorial y aterrizaje.
 2. **Unidad de Medición Inercial y Posicionamiento (IMU / GNSS / LiDAR):** Lectura en tiempo real de altitud barométrica/láser (m) y coordenadas espaciales `(x, y, z)`.
 3. **Sistema de Telemetría Energética (Batería LiPo):** Supervisión continua del porcentaje de carga para prevenir apagados súbitos en vuelo.
@@ -318,15 +390,22 @@ disyuncion      = conjuncion { "o" conjuncion } ;
 conjuncion      = negacion { "y" negacion } ;
 negacion        = [ "no" ] comparacion ;
 comparacion     = expresion comparador expresion
-                | "verdadero" | "falso" | identificador ;
+                | booleano ;
 comparador      = "<" | ">" | "<=" | ">=" | "==" | "!=" ;
 
-expresion       = termino { ( "+" | "-" ) termino } ;
-termino         = factor { ( "*" | "/" | "%" ) factor } ;
-factor          = numero | identificador | sensor | cadena | booleano | "(" expresion ")" ;
-sensor          = ( "leer_altitud" | "leer_bateria" | "distancia_obstaculo" ) "(" ")" ;
+expresion       = termino { ("+" | "-") termino } ;
+termino         = factor { ("*" | "/" | "%") factor } ;
+factor          = [ "-" ] primario ;
+primario        = numero | identificador | sensor | cadena | booleano
+                | "(" expresion ")" ;
+sensor          = ("leer_altitud" | "leer_bateria" | "distancia_obstaculo") "(" ")" ;
+
 booleano        = "verdadero" | "falso" ;
+numero          = entero | real ;
+identificador   = letra { letra | digito | "_" } ;
 ```
+
+*Nota.* Esta es la misma gramática publicada en `TEMA2/03_DSL_Drones/especificacion_dsl.md`; `cadena`, `entero`, `real`, `letra` y `digito` son terminales léxicos definidos por el autómata tokenizador. La regla `factor = [ "-" ] primario` incorpora el menos unario necesario para coordenadas negativas, y `comparacion = ... | booleano` permite expresiones como `condiciones_ok = falso` y `retorno_activado == falso`. El validador `validar_gramatica.py` implementa exactamente esta gramática.
 
 #### 3.3.4. Escenarios Operativos Obligatorios en AERO-PC
 
@@ -498,24 +577,41 @@ fin_mision
 
 **Validación formal:** los dos programas de este informe (`Patrulla_Evasion_Escenario_A` y `Entrega_Paquete_Escenario_B`) y los escenarios de referencia del repositorio (`Evasion_Obstaculos_Escenario_A` y `Entrega_Paquete_Escenario_B`) fueron procesados con `validar_gramatica.py`, un lexer y parser recursivo descendente aportado por Paola Peña que verifica tokens, bloques, expresiones y uso de identificadores. Los cuatro archivos reportaron `OK`, convirtiendo la especificación EBNF en una prueba ejecutable de consistencia léxico-sintáctica.
 
+```text
+$ python validar_gramatica.py escenario_a_evasion.dsl escenario_b_entrega.dsl \
+    informe_programa_1.dsl informe_programa_2.dsl
+Validando escenario_a_evasion.dsl ...
+  OK  escenario_a_evasion.dsl: misión "Evasion_Obstaculos_Escenario_A" válida
+Validando escenario_b_entrega.dsl ...
+  OK  escenario_b_entrega.dsl: misión "Entrega_Paquete_Escenario_B" válida
+Validando informe_programa_1.dsl ...
+  OK  informe_programa_1.dsl: misión "Patrulla_Evasion_Escenario_A" válida
+Validando informe_programa_2.dsl ...
+  OK  informe_programa_2.dsl: misión "Entrega_Paquete_Escenario_B" válida
+Todos los escenarios son sintácticamente válidos.
+```
+
+*Nota.* El borrador `escenario_A.aero`, escrito en un dialecto alterno con llaves, `const`, `var` y comentarios `//`, se retiró de la entrega para evitar ambigüedad; el Escenario A canónico es `escenario_a_evasion.dsl`, que usa la gramática AERO-PC y pasa el validador.
+
 ---
 
 ## 4. Conclusiones
 
-1. **La arquitectura multiparadigma responde a restricciones físicas del compilador:** Ningún lenguaje moderno de propósito general permanece aislado en un paradigma único; la adopción de inmutabilidad y funciones de primera orden dentro de entornos imperativos y orientados a objetos permite a los compiladores extraer mayor paralelismo y garantizar seguridad sin sacrificar expresividad.
-2. **Morfología y sintaxis determinan el techo de optimización:** El contraste entre delimitadores explícitos con tipado estático (Rust y Mojo tipado) frente a lenguajes dinámicos basados en máquina virtual (CPython y GNU R) demuestra que cada información explícita en la gramática —tipos `f64`, referencias prestadas `&[f64]` o `imm`/`mut`— se traduce en menor indirección y mejor vectorización SIMD en tiempo de compilación. Rust alcanzó **39.614 ms** con **8.240 MB** base, mientras que Python (**12.709.750 ms**; 75.145 MB de pico) pagó el costo del *bytecode* y del tipado dinámico, quedando ~321× por detrás. La fila de R permanece pendiente hasta que su responsable entregue la implementación.
-3. **La seguridad concurrente pertenece al análisis estático:** El paso de mensajes en el modelo de actores y la verificación en compilación mediante *ownership* (`Send`/`Sync`) demuestran que prevenir condiciones de carrera desde la semántica del lenguaje es superior a depender exclusivamente de la disciplina manual con cerrojos.
-4. **Los DSL acotan el riesgo en sistemas ciberfísicos:** El diseño formal de **AERO-PC** evidencia que restringir el alfabeto, las primitivas y los bloques de control (`si ... fin_si`, `mientras ... fin_mientras`) obliga estructuralmente a contemplar rutas de contingencia y garantiza que la operación de drones concluya siempre en un estado seguro con motores desarmados; los dos programas del informe fueron validados con un lexer/parser recursivo descendente.
-5. **Mojo validado con el runtime 1.2.0:** Mojo se ajustó a $N=600$ y promedió **67.186 ms** con traza equivalente, lo que confirma que el protocolo funciona en su implementación nativa.
+1. **La arquitectura multiparadigma responde a restricciones físicas del compilador:** Ningún lenguaje moderno de propósito general permanece aislado en un paradigma único; la adopción de inmutabilidad y funciones de primera orden dentro de entornos imperativos y orientados a objetos permite a los compiladores extraer mayor paralelismo y garantizar seguridad sin sacrificar expresividad (Aho et al., 2006; Sebesta, 2019).
+2. **Morfología y sintaxis determinan el techo de optimización:** El contraste entre delimitadores explícitos con tipado estático (Rust y Mojo tipado) frente a lenguajes dinámicos basados en máquina virtual (CPython y GNU R) demuestra que cada información explícita en la gramática —tipos `f64`, referencias prestadas `&[f64]` o `imm`/`mut`— se traduce en menor indirección y mejor vectorización SIMD en tiempo de compilación. En la máquina de validación i3, **R (42.246,667 ms)** y **Python (43.918,816 ms)** quedaron dentro del 4 %, mientras **Rust (116,251 ms)** fue ~363–378 veces más rápido; en la i5, **Rust (39,614 ms)** fue ~321 veces más rápido que **Python (12.709,750 ms)**. La diferencia entre R y Python es mucho menor que la brecha con Rust, lo que confirma que el factor decisivo es la compilación nativa, no el lenguaje interpretado concreto.
+3. **La seguridad concurrente pertenece al análisis estático:** El paso de mensajes en el modelo de actores y la verificación en compilación mediante *ownership* (`Send`/`Sync`) demuestran que prevenir condiciones de carrera desde la semántica del lenguaje es superior a depender exclusivamente de la disciplina manual con cerrojos (Armstrong, 2013; Klabnik & Nichols, 2023).
+4. **Los DSL acotan el riesgo en sistemas ciberfísicos:** El diseño formal de **AERO-PC** evidencia que restringir el alfabeto, las primitivas y los bloques de control (`si ... fin_si`, `mientras ... fin_mientras`) obliga estructuralmente a contemplar rutas de contingencia y garantiza que la operación de drones concluya siempre en un estado seguro con motores desarmados (Fowler, 2010; Lee, 2008); los dos programas del informe y los dos escenarios canónicos fueron validados con un lexer/parser recursivo descendente.
+5. **Los cuatro entornos quedaron integrados:** R, Python, Rust y Mojo ejecutan el mismo protocolo $N=600$ y reportan la traza `88209.000000` (Mojo con error de punto flotante). Mojo 1.2.0 promedió **67,186 ms** en un *runner* CI; su comparación directa con R/Python/Rust queda pendiente de ejecutarlo en el mismo hardware, pero la equivalencia matemática y la reproducibilidad del protocolo quedan demostradas.
 
 ---
 
-## 5. Referencias Bibliográficas
+## 5. Referencias Bibliográficas {#referencias}
 
 * Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006). *Compilers: Principles, techniques, and tools* (2nd ed.). Addison-Wesley. https://dl.acm.org/doi/book/10.5555/1177220
 * Armstrong, J. (2013). *Programming Erlang: Software for a concurrent world* (2nd ed.). Pragmatic Bookshelf. https://pragprog.com/titles/jaerlang2/programming-erlang-2nd-edition/
 * Fowler, M. (2010). *Domain-specific languages*. Addison-Wesley Professional. https://martinfowler.com/books/dsl.html
 * Klabnik, S., & Nichols, C. (2023). *The Rust programming language* (2nd ed.). No Starch Press. https://doc.rust-lang.org/book/
+* Lee, E. A. (2008). Cyber physical systems: Design challenges. *2008 11th IEEE International Symposium on Object and Component-Oriented Real-Time Distributed Computing (ISORC)*, 363–369. https://doi.org/10.1109/ISORC.2008.25
 * Lattner, C., Amini, M., Bondhugula, U., Cohen, A., Davis, A., Pienaar, J., Riddle, R., Shpeisman, T., Vasilache, N., & Zinenko, O. (2021). MLIR: Scaling compiler infrastructure for domain specific computation. *2021 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)*, 2–14. https://doi.org/10.1109/CGO51591.2021.9370308
 * Modular Inc. (2026). *Mojo programming manual and language reference*. https://docs.modular.com/mojo/manual/
 * Python Software Foundation. (2024). *The Python language reference (Version 3.12)*. https://docs.python.org/3/reference/

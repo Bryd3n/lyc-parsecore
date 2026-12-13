@@ -15,6 +15,7 @@ Validar que la **tabla de tokens**, las **palabras clave** y la **gramática EBN
 | 3 | `y`, `o`, `no` se usaban en el Escenario B pero no estaban en la tabla de tokens. | Se agregaron a palabras clave y se creó `OPERADOR_LOGICO`. |
 | 4 | Faltaba un Escenario A completo para validar la gramática contra ambos programas. | Se creó `escenario_a_evasion.dsl` como referencia de validación. |
 | 5 | Podía confundirse la indentación del DSL con la de Python. | Se documentó que en el DSL la indentación es convencional; los bloques se cierran con `fin_si`, `fin_mientras`, `fin_mision`. |
+| 6 | Existía un borrador `escenario_A.aero` escrito en un dialecto alterno (llaves `{ }`, `const`, `var`, comentarios `//`) que no se derivaba de la EBNF AERO-PC y podía confundir al lector. | Se retiró el archivo. El **Escenario A canónico** es `escenario_a_evasion.dsl`, que usa la gramática AERO-PC y pasa el validador. |
 
 ## Evidencia de validación
 Se implementó `validar_gramatica.py` (lexer + parser recursivo descendente) que aplica la EBNF y verifica:
@@ -58,4 +59,4 @@ Todos los escenarios son sintácticamente válidos.
 La tabla de tokens, las palabras clave y la EBNF quedaron alineadas con ambos escenarios. El validador es la prueba ejecutable de esa consistencia y puede integrarse al repositorio como prueba de regresión si en el futuro se agregan más misiones.
 
 ## APA
-La revisión de citas/referencias está en `TEMA2/01_Informe/CHECKLIST_APA7_PAOLA.md`. El borrador del informe aún no estaba en el repositorio al momento de esta revisión; el checklist queda listo para aplicarlo cuando se integre.
+La revisión de citas/referencias está en `TEMA2/01_Informe/CHECKLIST_APA7_PAOLA.md`, ya **aplicada sobre el informe final** (10 referencias, todas citadas). El documento integrado se encuentra en `TEMA2/01_Informe/INFORME_TEMA2_PARSECORE.md` con sus exportaciones `.docx` y `.pdf`.

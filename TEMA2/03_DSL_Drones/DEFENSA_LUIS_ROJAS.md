@@ -13,13 +13,13 @@
 ---
 
 ## 0:45 – 2:15 | Contexto del benchmark (Actividad II)
-"Para comparar los lenguajes R, Python, Rust y Mojo usamos el **mismo algoritmo** de procesamiento intensivo: multiplicación de matrices cuadradas densas `C = A * B`, con complejidad **O(n^3)**.  
-Fijamos parámetros comunes: matriz de `512 x 512` en `Float64`, 1 corrida de calentamiento y 5 repeticiones medidas. El programa reporta **tiempo promedio, mínimo y máximo en milisegundos** y una **memoria pico estimada en MB** calculada como `3 * n * n * 8 bytes` (tres matrices: A, B y C).  
-Además calculo un `checksum` para evitar que el compilador elimine el cómputo por optimización.
+"Para comparar los lenguajes R, Python, Rust y Mojo usamos el **mismo algoritmo** de procesamiento intensivo: multiplicación de matrices cuadradas densas `C = A * B`, con complejidad **O(N^3)**.  
+Fijamos el **protocolo común del equipo**: matrices de `600 x 600` en `Float64`, inicialización determinista `A[i,j] = ((i*1 + j) % 100) * 0.01` y `B[i,j] = ((i*2 + j) % 100) * 0.01`, orden `i-k-j` y **3 repeticiones medidas**. El programa reporta **tiempo promedio, mínimo y máximo en milisegundos**, la memoria base de las tres matrices (`3 * N * N * 8 bytes = 8.240 MB`) y un `checksum` —la traza `ΣC[i,i]`— para evitar que el compilador elimine el cómputo por optimización.
 
-Los resultados reales, medidos en contenedor Docker sobre WSL2 con 12 vCPU, fueron: para la **fila oficial con `fn`** (Mojo 24.3), **43.7 ms de promedio** (mínimo 40.8 ms, máximo 53.9 ms) y **14.2 MB de memoria pico real** según `Maximum resident set size`. La variante de compatibilidad con `def` (Mojo 1.2) dio 49.8 ms y 16.4 MB. La estimación estructural de las tres matrices es 6.0 MiB; la diferencia es el runtime y el allocator."
+Para Mojo usé **Mojo 1.2.0** a `N=600` y obtuve **70,222 / 66,153 / 65,182 ms**, con un **promedio de 67,186 ms**, un pico de **19,04 MB (Max RSS)** y checksum `88209.00000000003`, equivalente al de Rust y Python dentro del error de punto flotante. La corrida se ejecutó en un *runner* `ubuntu-latest` de GitHub Actions, porque `pixi.toml` solo declara `linux-64`/`osx-arm64`.  
+Antes había medido una versión histórica con `fn` a `n=512` (Mojo 24.3, 43,7 ms); esa cifra **no es comparable** con `N=600` y la presento solo como antecedente del lenguaje."
 
-**Qué mostrar en pantalla:** `benchmark_matriz.mojo` (cabecera y función `ejecutar_benchmark`) y la tabla de resultados del `README_MOJO.md`.
+**Qué mostrar en pantalla:** `benchmark_n600.mojo` (cabecera y bucle `i-k-j`) y la tabla de resultados de `README_MOJO_N600.md`.
 
 ---
 
@@ -30,8 +30,7 @@ Los resultados reales, medidos en contenedor Docker sobre WSL2 con 12 vCPU, fuer
 Esto es clave: el bucle O(n^3) se convierte en instrucciones nativas optimizadas (inlining, vectorización, desenrollado), no en bytecode interpretado."
 
 ### 3:15 – 4:15 | `fn` vs `def`, tipado y memoria (léxico/sintaxis)
-"Para cumplir el requisito de la asignación, la **implementación oficial es la variante con `fn`**, compilada y ejecutada con **Mojo 24.3.0**: 43.7 ms y 14.2 MB. Usé `fn` (función estricta), una `struct ResultadoBenchmark` (tipo por valor, eficiente), tipos estáticos `Int`/`Float64` y `inout` para el préstamo mutable; el bucle O(n^3) se compila vía **MLIR + LLVM**.  
-Ahora, un punto de evolución: en el toolchain actual, Mojo 1.2, `fn` fue unificado en `def` y el compilador rechaza `fn` con el mensaje *“'fn' has been removed; use 'def' instead”*. Por eso también dejé `benchmark_matriz.mojo`, una variante de compatibilidad con `def` **y tipos estáticos obligatorios**, que rinde 49.8 ms. En 1.2 los préstamos pasaron a `imm`/`mut` y el constructor de `struct` usa `out self`. La indentación significativa mantiene una morfología familiar para quien viene de Python, pero con semántica de lenguaje de sistemas."
+"Mi variante histórica con `fn` se compiló y ejecutó con **Mojo 24.3.0** sobre `n=512`. En el toolchain actual, **Mojo 1.2**, `fn` fue unificado en `def` y el compilador rechaza `fn` con el mensaje *“'fn' has been removed; use 'def' instead”*. Por eso el benchmark canónico `benchmark_n600.mojo` usa `def` **con tipos estáticos obligatorios**, `struct ResultadoBenchmark` como tipo por valor y préstamos `imm`/`mut`; el constructor de `struct` usa `out self`. La indentación significativa mantiene una morfología familiar para quien viene de Python, pero con semántica de lenguaje de sistemas."
 
 ### 4:15 – 5:15 | Eliminación del GIL frente a Python
 "Python (CPython) ejecuta bytecode sobre una VM y posee el **GIL (Global Interpreter Lock)**: un cerrojo global que impide ejecutar bytecode Python en varios hilos a la vez dentro del mismo proceso. Para cargas CPU-bound esto limita el paralelismo real.  
@@ -42,25 +41,17 @@ Mojo, al compilar a nativo y no depender del modelo de runtime de CPython, **no 
 ---
 
 ## 5:15 – 6:00 | Reproducibilidad (comandos)
-"Para reproducirlo sin instalar nada, dejé un `Dockerfile`:
+"El benchmark canónico se reproduce con `pixi`, que fija Mojo 1.2:
 ```bash
 cd TEMA2/02_Benchmarking/Mojo
-
-# Fila oficial con fn (Mojo 24.3)
-docker build -f Dockerfile.legacy -t parsecore-mojo-legacy .
-docker run --rm parsecore-mojo-legacy
-docker run --rm parsecore-mojo-legacy /usr/bin/time -v ./benchmark_legacy
-
-# Variante actual con def (Mojo 1.2)
-docker build -t parsecore-mojo .
-docker run --rm parsecore-mojo
-docker run --rm parsecore-mojo /usr/bin/time -v ./benchmark_matriz
+pixi run build
+/usr/bin/time -v ./benchmark_n600
+# o directamente: pixi run benchmark
 ```
-Y en WSL2/Ubuntu con Mojo 1.x instalado:
+Además dejé un `Dockerfile` y la variante histórica `benchmark_matriz_legacy_fn.mojo` para Mojo 24.3:
 ```bash
-mojo build benchmark_matriz.mojo -o benchmark_matriz
-./benchmark_matriz
-/usr/bin/time -v ./benchmark_matriz     # memoria pico real (Max RSS)
+docker build -f Dockerfile.legacy -t parsecore-mojo-legacy .
+docker run --rm parsecore-mojo-legacy /usr/bin/time -v ./benchmark_legacy
 ```
 Así Brayan puede reproducir el tiempo promedio y la memoria pico para la tabla comparativa del informe."
 
@@ -89,7 +80,7 @@ Comandos del dominio: `armar_motores`, `despegar`, `aterrizar_seguro`, `mover_a`
 ---
 
 ## 8:45 – 9:30 | Cierre
-"En resumen: aporté un benchmark O(n^3) en Mojo que aprovecha tipado estático y compilación **MLIR+LLVM** para obtener rendimiento nativo sin el **GIL** de Python, con métricas reproducibles: **43.7 ms de promedio y 14.2 MB de memoria pico** en la variante oficial con `fn` (Mojo 24.3), y 49.8 ms / 16.4 MB en la variante de compatibilidad con `def` (Mojo 1.2). Además, un Escenario B de DSL que garantiza chequeo pre-vuelo, entrega con monitoreo de batería y un plan alternativo que nunca deja motores armados.  
+"En resumen: aporté un benchmark O(N^3) en Mojo que aprovecha tipado estático y compilación **MLIR+LLVM** para obtener rendimiento nativo sin el **GIL** de Python. Con el protocolo común `N=600` y **Mojo 1.2.0** obtuve **67,186 ms de promedio** y **19,04 MB de pico**, con checksum equivalente al de Rust y Python. Además, un Escenario B de DSL que garantiza chequeo pre-vuelo, entrega con monitoreo de batería y un plan alternativo que nunca deja motores armados.  
 Gracias. Quedo atento a preguntas."
 
 ---
@@ -100,14 +91,14 @@ Gracias. Quedo atento a preguntas."
 - **¿Qué aporta MLIR frente a ir directo a LLVM?** MLIR permite optimizaciones en múltiples niveles (dominio/tensor/bucle) antes de bajar a LLVM, lo que facilita vectorización y transformaciones de alto nivel.
 - **¿Mojo reemplaza a Python?** No; lo complementa. Mantiene sintaxis familiar pero permite escribir el núcleo crítico con semántica de sistemas.
 - **¿Qué pasa si falla el sensor en el DSL?** El diseño lo contempla: ante lectura inválida/condición insegura se toma la rama de contingencia y se fuerza estado seguro (aterrizar/desarmado).
-- **¿Por qué hay una versión con `def`?** Porque Mojo 1.x eliminó `fn` y unificó todo en `def`; el compilador actual rechaza `fn`. La **fila oficial** del informe usa `fn` sobre Mojo 24.3 (43.7 ms / 14.2 MB); la versión con `def` es una actualización de compatibilidad (49.8 ms / 16.4 MB) que mantiene el tipado estricto.
-- **¿Por qué usaste `unsafe_ptr`?** Porque el acceso indexado a `List` en Mojo 1.2 conserva chequeos de límites y el bucle bajaba a ~232 ms. Con `unsafe_ptr` + `unsafe_offset` + `@always_inline` bajó a ~49.8 ms; los índices están garantizados por `n`, así que el acceso es seguro en este contexto.
+- **¿Por qué hay una versión con `def`?** Porque Mojo 1.x eliminó `fn` y unificó todo en `def`; el compilador actual rechaza `fn`. El benchmark **canónico** del informe es `benchmark_n600.mojo` con Mojo 1.2.0 a `N=600` (67,186 ms / 19,04 MB); la versión con `fn` es histórica (`n=512`, Mojo 24.3) y no es comparable.
+- **¿Por qué usaste `unsafe_ptr`?** Porque el acceso indexado a `List` en Mojo 1.2 conserva chequeos de límites y el bucle bajaba a ~232 ms. Con `unsafe_ptr` + `unsafe_offset` + `@always_inline` bajó a ~67 ms a `N=600`; los índices están garantizados por `n`, así que el acceso es seguro en este contexto.
 - **¿El benchmark usa varios hilos?** No; es single-thread (99 % CPU) para comparar el mismo algoritmo en igualdad de condiciones con R/Python/Rust. La ausencia de GIL es una propiedad del modelo de ejecución, no algo que este benchmark necesite para medir.
 
 ## Checklist antes de grabar
 - [ ] Rostro visible, audio claro, fondo neutro.
-- [ ] Tener abierto: `benchmark_matriz.mojo`, `benchmark_matriz_legacy_fn.mojo`, `README_MOJO.md`, `escenario_b_entrega.dsl`, `especificacion_dsl.md`.
+- [ ] Tener abierto: `benchmark_n600.mojo`, `README_MOJO_N600.md`, `escenario_b_entrega.dsl`, `especificacion_dsl.md`.
 - [ ] Cronometrar: 9:00–9:30.
-- [ ] Mostrar una ejecución real de `docker run --rm parsecore-mojo` (o captura) y la tabla de resultados.
-- [ ] Si preguntan por `fn`: explicar la evolución `fn` → `def` en Mojo 1.x y señalar la variante legacy probada en 24.3.
+- [ ] Mostrar una ejecución real o captura de `pixi run benchmark` y la tabla de resultados de `N=600`.
+- [ ] Si preguntan por `fn`: explicar la evolución `fn` → `def` en Mojo 1.x y aclarar que `n=512` es histórico.
 - [ ] Mencionar nombre, equipo ("ParseCore") y asignatura al inicio.

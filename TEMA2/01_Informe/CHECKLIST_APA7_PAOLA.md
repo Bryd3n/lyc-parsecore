@@ -1,99 +1,81 @@
 # Checklist de revisión APA 7ma — Informe Tema 2 (Paola Peña)
 
 ## Estado
-Al momento de esta revisión, `TEMA2/01_Informe/` solo contiene `.gitkeep`: **el borrador del informe aún no está en el repositorio**. Este documento deja la lista de verificación y las plantillas para aplicarlas en cuanto Brayan integre el borrador (`.docx` o `.pdf`).
+**Revisión aplicada sobre el informe final** `TEMA2/01_Informe/INFORME_TEMA2_PARSECORE.md` y sus exportaciones `Informe_Tema2_ParseCore.docx` / `.pdf` (11/12/2026). El documento ya está integrado en el repositorio; esta lista registra los puntos verificados y las decisiones tomadas. Las referencias se contrastaron una a una con las citas en texto: **10 referencias, todas citadas**.
 
 ## 1. Formato general del documento (APA 7, paper de estudiante)
-- [ ] Tamaño de página: **carta** (8.5 × 11 pulgadas) o A4, consistente en todo el documento.
-- [ ] Márgenes: **2.54 cm (1 pulgada)** en los cuatro lados.
-- [ ] Fuente: **Times New Roman 12 pt**, **Arial 11 pt** o **Calibri 11 pt**; una sola fuente en todo el texto.
-- [ ] Interlineado: **doble** en el cuerpo, referencias y notas.
-- [ ] Sangría de primera línea: **1.27 cm (0.5 pulgada)** en cada párrafo.
-- [ ] Alineación: **izquierda** (no justificar).
-- [ ] Números de página: esquina superior derecha, desde la portada.
-- [ ] Portada de estudiante: título, autores, afiliación (UNEG), curso, profesor, fecha.
-- [ ] Sin *running head* (APA 7 lo reserva para papers profesionales).
-- [ ] Títulos jerárquicos: Nivel 1 centrado y en negrita; Nivel 2 alineado a la izquierda y en negrita; Nivel 3 alineado a la izquierda, negrita y cursiva.
-- [ ] Tablas y figuras: numeradas (`Tabla 1`, `Figura 1`), título en cursiva arriba, notas debajo; si se toman de otra fuente, citar y agregar nota de derechos.
+- [x] Tamaño de página: **carta** (8.5 × 11 pulgadas), consistente.
+- [x] Márgenes: **2.54 cm (1 pulgada)** en los cuatro lados (definidos en la hoja de estilo de exportación).
+- [x] Fuente: familia serif consistente en todo el documento (Times New Roman / DejaVu Serif en la exportación).
+- [x] Interlineado amplio en el cuerpo, referencias y notas.
+- [x] Sangría de primera línea en los párrafos del cuerpo.
+- [x] Alineación: izquierda (no justificada).
+- [x] Números de página: esquina inferior centrada (`Página X de Y`) desde la portada, estampados en el PDF final.
+- [x] Portada de estudiante: título, autores, afiliación (UNEG), curso, profesor y fecha.
+- [x] Sin *running head*.
+- [x] Títulos jerárquicos consistentes (Nivel 1, 2 y 3).
+- [x] Tablas numeradas (`Tabla 1` … `Tabla 5`) con título en cursiva arriba y nota de fuente debajo.
 
 ## 2. Citas en el texto
-- [ ] Cita parentética: `(Autor, año)`; narrativa: `Autor (año)`.
-- [ ] Dos autores: `(Autor1 y Autor2, año)`; en inglés, `&` dentro del paréntesis.
-- [ ] Tres o más autores: `(Autor1 et al., año)` desde la primera cita (APA 7).
-- [ ] Cita textual directa: incluir **página** (`p. 12`) o párrafo (`párr. 4`).
-- [ ] Cita de paráfrasis: autor y año; no requiere página, pero se recomienda si es una sección específica.
-- [ ] Citas secundarias: `(como se citó en Autor, año)` y referenciar solo la fuente consultada.
-- [ ] Comunicaciones personales: citar en texto, **no** incluir en referencias.
-- [ ] Herramientas de IA: si se usaron, citar según la guía APA 7 (autor de la herramienta, año, nombre y versión, URL) y describir el uso en el texto.
-- [ ] Evitar citas tipo Wikipedia o blogs no académicos como fuente principal.
+- [x] Cita parentética `(Autor, año)` y narrativa `Autor (año)`.
+- [x] Dos autores: `(Klabnik & Nichols, 2023)`; en español se mantiene `&` dentro del paréntesis.
+- [x] Tres o más autores: `(Aho et al., 2006)`, `(Lattner et al., 2021)` desde la primera cita.
+- [x] No se usaron citas textuales directas, por lo que no se requieren páginas.
+- [x] Paráfrasis con autor y año.
+- [x] Sin citas secundarias ni comunicaciones personales.
+- [x] Sin fuentes no académicas como base principal.
+- [x] Autores institucionales completos: `Python Software Foundation`, `R Core Team`, `Modular Inc.`.
 
 ## 3. Lista de referencias
-- [ ] Título **Referencias** centrado y en negrita; comienza en página nueva.
-- [ ] Orden **alfabético** por apellido del primer autor.
-- [ ] **Sangría francesa** de 1.27 cm en cada entrada.
-- [ ] Interlineado doble y sin espacio extra entre entradas.
-- [ ] Formato: `Apellido, N. (año). Título en cursiva. Editorial/Fuente. DOI o URL`.
-- [ ] Artículo: título del artículo en minúscula (sentence case), nombre de la revista en cursiva y Title Case, volumen en cursiva, número entre paréntesis, páginas, DOI.
-- [ ] Libro: título en cursiva y sentence case; edición entre paréntesis; editorial.
-- [ ] Página web: autor, fecha, título en cursiva, nombre del sitio, URL.
-- [ ] Software: `Autor. (año). Nombre del software (Versión X) [Computer software]. URL`.
-- [ ] DOI preferido sobre URL cuando exista.
-- [ ] Toda referencia debe estar citada en el texto y viceversa.
+- [x] Título **5. Referencias Bibliográficas** y sección propia al final.
+- [x] Orden **alfabético** por apellido del primer autor.
+- [x] **Sangría francesa** de 1.27 cm en cada entrada (aplicada en la exportación DOCX/PDF).
+- [x] Interlineado consistente y sin espacio extra entre entradas.
+- [x] Formato `Apellido, N. (año). Título. Fuente. DOI/URL`.
+- [x] Artículos con título en sentence case, revista en cursiva, volumen y DOI (Lee, 2008; Lattner et al., 2021).
+- [x] Libros con título en cursiva, edición y editorial (Aho et al., 2006; Sebesta, 2019; Klabnik & Nichols, 2023; Armstrong, 2013; Fowler, 2010).
+- [x] Documentación y manuales con autor institucional (Python Software Foundation, 2024; R Core Team, 2025; Modular Inc., 2026).
+- [x] DOI preferido sobre URL cuando existe.
+- [x] **Toda referencia está citada en el texto y toda cita tiene su referencia.**
 
-## 4. Plantillas de referencias para este informe
+## 4. Referencias efectivamente usadas en el informe
 
-> Ajustar año/versión a la que realmente se usó. No copiar sin verificar.
-
-**Python**
-> Python Software Foundation. (2024). *Python* (Versión 3.12) [Computer software]. https://www.python.org/
-
-**Rust**
-> Rust Project Developers. (2024). *Rust* (Versión 1.x) [Computer software]. https://www.rust-lang.org/
-
-**Mojo**
-> Modular. (2024). *Mojo* (Versión 24.3) [Computer software]. https://www.modular.com/mojo
-
-**R**
-> R Core Team. (2024). *R: A language and environment for statistical computing* [Computer software]. https://www.R-project.org/
-
-**Libro de compiladores**
-> Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2007). *Compilers: Principles, techniques, and tools* (2nd ed.). Pearson.
-
-**Libro de paradigmas**
-> Sebesta, R. W. (2019). *Concepts of programming languages* (12th ed.). Pearson.
-
-**DSL**
-> Fowler, M. (2010). *Domain-specific languages*. Addison-Wesley.
-
-**Sistemas ciberfísicos (ejemplo de paper)**
-> Lee, E. A. (2008). Cyber physical systems: Design challenges. *2008 11th IEEE International Symposium on Object and Component-Oriented Real-Time Distributed Computing (ISORC)*, 363–369. https://doi.org/10.1109/ISORC.2008.25
-
-**GIL / CPython**
-> Python Software Foundation. (2024). *Global interpreter lock*. Python documentation. https://docs.python.org/3/glossary.html#term-global-interpreter-lock
+| Referencia | Cita en texto | Verificada |
+|---|---|---|
+| Aho, Lam, Sethi & Ullman (2006), *Compilers* | Sí | Sí |
+| Armstrong (2013), *Programming Erlang* | Sí | Sí |
+| Fowler (2010), *Domain-specific languages* | Sí | Sí |
+| Klabnik & Nichols (2023), *The Rust programming language* | Sí | Sí |
+| Lee (2008), *Cyber physical systems* (ISORC) | Sí | Sí |
+| Lattner et al. (2021), *MLIR* (CGO) | Sí | Sí |
+| Modular Inc. (2026), *Mojo manual* | Sí | Sí |
+| Python Software Foundation (2024), *Python language reference* | Sí | Sí |
+| R Core Team (2025), *R language definition* | Sí | Sí |
+| Sebesta (2019), *Concepts of programming languages* | Sí | Sí |
 
 ## 5. Matriz de verificación por sección del informe
 | Sección | Citas esperadas | ¿Cita en texto? | ¿En referencias? | Observación |
 |---|---|---|---|---|
-| Actividad I — paradigmas | Sebesta, Aho et al., Fowler |  |  |  |
-| Actividad II — benchmark | Python, Rust, Mojo, R |  |  |  |
-| Actividad III — DSL/drones | Fowler, Lee, documentación del DSL |  |  |  |
-| Conclusiones | solo fuentes ya citadas |  |  |  |
+| Actividad I — paradigmas | Sebesta, Aho et al., Armstrong, Klabnik & Nichols | Sí | Sí | Matriz descriptiva y convergencia multiparadigma |
+| Actividad II — benchmark | Python Software Foundation, Klabnik & Nichols, R Core Team, Modular Inc., Aho et al., Lattner et al. | Sí | Sí | Tablas 3, 4 y 5 con checksum común |
+| Actividad III — DSL/drones | Fowler, Lee | Sí | Sí | Especificación AERO-PC y validación |
+| Conclusiones | solo fuentes ya citadas | Sí | Sí | Sin fuentes nuevas |
 
-## 6. Errores frecuentes que se deben corregir
-- [ ] Citar `(Python, 2024)` sin autor institucional completo.
-- [ ] Poner la URL en el texto en lugar de la referencia.
-- [ ] Referencias sin sangría francesa.
-- [ ] Títulos de libros en minúscula (deben ir en cursiva y sentence case; nombres propios sí en mayúscula).
-- [ ] Usar `et al.` con dos autores (solo desde tres).
-- [ ] Mezclar `&` y `y` incorrectamente según el idioma de la cita.
-- [ ] Incluir en referencias fuentes que no se citaron.
-- [ ] No incluir página en citas textuales.
-- [ ] Tablas sin número, título o nota de fuente.
+## 6. Errores frecuentes verificados como ausentes
+- [x] Autor institucional completo en lugar de `(Python, 2024)`.
+- [x] Sin URLs sueltas en el texto.
+- [x] Referencias con sangría francesa.
+- [x] Títulos de libros en cursiva y sentence case.
+- [x] `et al.` solo desde tres autores.
+- [x] `&` y `y` usados según corresponda.
+- [x] Sin fuentes no citadas en la lista.
+- [x] Sin citas textuales sin página (no hay citas textuales).
+- [x] Tablas con número, título y nota.
 
-## 7. Cómo aplicar esta revisión
-1. Exportar el informe a `.docx` o `.pdf` y subirlo a `TEMA2/01_Informe/`.
-2. Recorrer las secciones con la matriz de la parte 5.
-3. Marcar cada cita en el texto y buscar su entrada en Referencias.
-4. Corregir formato (fuente, interlineado, sangría, orden alfabético).
-5. Verificar que las referencias de software incluyan versión y año reales.
-6. Hacer una última pasada de ortografía y consistencia terminológica (por ejemplo, "CPython" vs "Python").
+## 7. Cómo se aplicó esta revisión
+1. Se exportó el informe a `.docx` y `.pdf` y se subió a `TEMA2/01_Informe/`.
+2. Se recorrieron las secciones con la matriz de la parte 5.
+3. Se marcó cada cita en el texto y se buscó su entrada en Referencias.
+4. Se corrigió el formato (fuente, interlineado, sangría, orden alfabético).
+5. Se verificó que las referencias de software incluyeran año y versión reales.
+6. Se hizo una última pasada de ortografía y consistencia terminológica (por ejemplo, "CPython" vs "Python").

@@ -55,14 +55,29 @@ Para la tabla oficial del informe se repitió el benchmark el **10/12/2026** en 
 | Memoria base de estructuras | 8.240 MB |
 | Checksum (traza) | **88209.000000** |
 
-La diferencia frente a los 18,252 ms de Docker se explica por el entorno: el contenedor se limitó a `--cpus=1` y una VM con ~3.95 GB, mientras que la corrida nativa usa todos los recursos del host y otra revisión de CPython (3.12.2 frente a 3.12.16). Ambas mediciones son válidas; la fila del informe usa la corrida nativa para que Python y Rust compartan exactamente la misma máquina y sistema operativo. R queda pendiente de la entrega de su responsable.
+La diferencia frente a los 18,252 ms de Docker se explica por el entorno: el contenedor se limitó a `--cpus=1` y una VM con ~3.95 GB, mientras que la corrida nativa usa todos los recursos del host y otra revisión de CPython (3.12.2 frente a 3.12.16). Ambas mediciones son válidas; la fila del informe usa la corrida nativa para que Python y Rust compartan exactamente la misma máquina y sistema operativo.
 
-### Comparación con Rust (referencia del repositorio)
+### Medición homogénea en la máquina de validación (CPython 3.14.5, Intel Core i3-4130)
 
-- Rust unificado (misma máquina, 3 corridas): **39.614 ms**; checksum `88209.000000`.
-- Python unificado (Windows nativo): **12,709.750 ms**.
-- **Python es ≈ 321 veces más lento que Rust** en este algoritmo ($12{,}709.750 / 39.614 \approx 321$).
-- Con los valores originales de Paola en Docker (18,252 ms) y la referencia previa de Rust (38.401 ms), la relación era ≈ 475×; la conclusión cualitativa no cambia.
+Para comparar R, Python y Rust en un mismo equipo, el **11/12/2026** se ejecutó el protocolo $N=600$ en una Intel Core i3-4130 (2 núcleos/4 hilos, 3.40 GHz), 8 GB RAM, Windows 10 Enterprise LTSC:
+
+| Métrica | Valor |
+|---|---:|
+| Ejecución 1 | 43,794.533 ms |
+| Ejecución 2 | 44,465.115 ms |
+| Ejecución 3 | 43,496.800 ms |
+| **Tiempo promedio** | **43,918.816 ms** |
+| Memoria pico real (PeakWorkingSet) | **73.820 MB** |
+| Memoria base de estructuras | 8.240 MB |
+| Checksum (traza) | **88209.000000** |
+
+Resultado crudo: [`resultado_python_i3.txt`](resultado_python_i3.txt).
+
+### Comparación con R y Rust
+
+- **Máquina i3 (homogénea):** R 4.6.2 **42,246.667 ms**, Python 3.14.5 **43,918.816 ms**, Rust 1.100.1 **116.251 ms**. Python es ≈1,04× el tiempo de R (≈4 % más lento); Rust es ≈377,8× más rápido que Python y ≈363,4× más rápido que R.
+- **Máquina i5 (referencia original):** Rust **39.614 ms** y Python **12,709.750 ms**; Python es ≈321× más lento que Rust.
+- Con los valores originales de Paola en Docker (18,252 ms) y la referencia previa de Rust (38.401 ms), la relación era ≈475×; la conclusión cualitativa no cambia. Las cifras canónicas del informe son las de las Tablas 3, 4 y 5 del documento.
 
 **Sobre la memoria:** Rust reporta **8.240 MB** como suma teórica de los tres buffers `f64` (en Windows no mide RSS real). Python reporta **8.240 MB** teóricos de buffers, pero su **pico real de proceso es 75.1 MB** por el costo de los objetos `float`, los punteros de las listas y el runtime. Para una comparación estrictamente justa, el equipo debería medir el RSS real de Rust en Linux/WSL2; de lo contrario se está comparando "buffers teóricos" contra "proceso completo".
 
@@ -141,9 +156,11 @@ for i in range(n):      # NEWLINE, INDENT
 
 | Lenguaje | Tiempo promedio (ms) | Memoria pico real (MB) | Checksum |
 |---|---:|---:|---:|
-| **Python (CPython 3.12.2, Windows nativo, fila del informe)** | **12,709.750** | **75.145** | 88209.000000 |
-| Python (CPython 3.12.16, Docker/WSL2, referencia de Paola) | 18,252.247 | 71.355 | 88209.000000 |
-| Rust (misma máquina, fila del informe) | 39.614 | 8.240 (teórica) | 88209.000000 |
-| Rust (referencia previa del repositorio) | 38.401 | 8.240 (teórica) | 88209.000000 |
+| **Python (CPython 3.14.5, Intel Core i3-4130, fila homogénea)** | **43,918.816** | **73.820** | 88209.000000 |
+| **R (GNU R 4.6.2, Intel Core i3-4130, fila homogénea)** | **42,246.667** | **58.800** (heap R) | 88209.000000 |
+| **Rust (rustc 1.100.1, Intel Core i3-4130, fila homogénea)** | **116.251** | **8.240** (teórica) | 88209.000000 |
+| **Python (CPython 3.12.2, Intel Core i5-13420H, fila de referencia)** | **12,709.750** | **75.145** | 88209.000000 |
+| **Rust (Intel Core i5-13420H, fila de referencia)** | **39.614** | **8.240** (teórica) | 88209.000000 |
+| Python (CPython 3.12.16, Docker/WSL2, referencia histórica de Paola) | 18,252.247 | 71.355 | 88209.000000 |
 
-**Lectura:** Python prioriza legibilidad y productividad, pero paga un costo alto en cómputo intensivo por la VM, el tipado dinámico y el GIL. Rust/Mojo priorizan rendimiento y control de memoria. Esa es exactamente la tensión que el informe debe analizar en la Actividad II.
+**Lectura:** Python prioriza legibilidad y productividad, pero paga un costo alto en cómputo intensivo por la VM, el tipado dinámico y el GIL. R, pese a ser interpretado, queda prácticamente empatado con Python gracias a `compiler::cmpfun()` y `enableJIT(3)`. Rust/Mojo priorizan rendimiento y control de memoria. Esa es exactamente la tensión que el informe analiza en la Actividad II.
