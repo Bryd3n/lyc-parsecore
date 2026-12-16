@@ -25,12 +25,14 @@ TEMA2/
 ├── 02_Benchmarking/                # Actividad II: R, Python, Rust y Mojo
 │   ├── Rust/                       # Implementación y resultados (i3 + i5)
 │   ├── Python/                     # Implementación y resultados (Paola Peña; i3 + i5)
-│   ├── Mojo/                       # Aporte de Luis Rojas + N=600 validado en CI
+│   ├── Mojo/                       # Aporte de Luis Rojas + N=600 validado con runtime 1.2.0
 │   ├── R/                          # Implementación y resultados (Eliseo Meneses; i3)
 │   └── README.md                   # Protocolo, hardware y tabla comparativa
 ├── 03_DSL_Drones/                  # Actividad III: especificación, escenarios A/B y validador
 └── 04_Defensas_Individuales/       # Enlaces a las defensas individuales
-    └── video_brayan.txt
+    ├── video_brayan.txt
+    ├── Defensa_luis_rojas.txt
+    └── Defensa_Paola_Peña
 ```
 
 ---
@@ -40,9 +42,10 @@ TEMA2/
 - [x] Códigos Rust, Python y R del benchmark 600×600, con el protocolo común.
 - [x] Mojo ajustado a N=600 y validado con el runtime oficial 1.2.0 (checksum equivalente).
 - [x] Especificación del DSL AERO-PC, escenarios A/B y validador léxico-sintáctico.
-- [x] Informe integrado en DOCX y PDF (APA 7ma; resumen de 247 palabras).
+- [x] Informe integrado en DOCX y PDF (APA 7ma; resumen de 222 palabras).
 - [x] Video de la defensa individual de Brayan (8:21 min).
-- [ ] Videos de Eliseo, Luis y Paola.
+- [x] Enlaces de defensa de Luis Rojas y Paola Peña.
+- [ ] Defensa de Eliseo Meneses (enlace/video pendiente).
 
 ---
 
@@ -65,7 +68,7 @@ TEMA2/
 | **Python 3.12.2** | 12,709.750 | 75.145 (pico del proceso; 8.240 base) | 88209.000000 |
 | **Rust (LLVM release)** | 39.614 | 8.240 (3 buffers `f64`) | 88209.000000 |
 
-### Validación de Mojo (runtime 1.2.0, GitHub Actions)
+### Validación de Mojo (runtime 1.2.0)
 
 | Lenguaje | Tiempo promedio (ms) | Memoria pico (MB) | Checksum |
 | :--- | ---: | ---: | ---: |
@@ -82,8 +85,9 @@ cd 02_Benchmarking/Mojo;   pixi run benchmark   # runtime Mojo 1.2
 
 ---
 
-## 🎥 Defensa individual — Brayan Carreño
+## 🎥 Defensas individuales
 
-- Video: 8:21 min, rostro visible y audio normalizado.
-- Enlace: ver [`04_Defensas_Individuales/video_brayan.txt`](04_Defensas_Individuales/video_brayan.txt).
-- Google Drive: [Defensa_Brayan_Tema2.mp4](https://drive.google.com/file/d/1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e/view?usp=sharing) (público, solo lectura).
+- **Brayan Carreño:** video de 8:21 min, rostro visible y audio normalizado. Enlace en [`04_Defensas_Individuales/video_brayan.txt`](04_Defensas_Individuales/video_brayan.txt) — [Google Drive](https://drive.google.com/file/d/1LaoQ4n49Fh-CufN5Qqf1QoEotdTRuq4e/view?usp=sharing) (público, solo lectura).
+- **Luis Rojas:** enlace en [`04_Defensas_Individuales/Defensa_luis_rojas.txt`](04_Defensas_Individuales/Defensa_luis_rojas.txt) — [Google Drive](https://drive.google.com/file/d/1lvLPXXgMQjtxXRXbS0JygQi6uFQY_lQj/view?usp=drivesdk).
+- **Paola Peña:** enlace en [`04_Defensas_Individuales/Defensa_Paola_Peña`](04_Defensas_Individuales/Defensa_Paola_Peña) — [Google Drive](https://drive.google.com/file/d/1inARjIgGmwNZHEY651IE0xGH5Z9NBsBn/view?usp=drivesdk).
+- **Eliseo Meneses:** defensa pendiente de entrega.

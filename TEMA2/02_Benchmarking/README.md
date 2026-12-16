@@ -2,7 +2,7 @@
 
 Estudio de procesamiento intensivo del Tema 2 para los cuatro entornos exigidos: **R, Python, Rust y Mojo**.
 
-> **Estado actual (11/12/2026):** los cuatro entornos están integrados con el protocolo común ($N=600$, 3 repeticiones, traza `88209.000000`). **R, Python y Rust** se ejecutaron de forma homogénea en una misma máquina de validación (Intel Core i3-4130); **Python y Rust** conservan además la medición de referencia original (Intel Core i5-13420H); **Mojo** se validó con el runtime oficial 1.2.0 en un *runner* de GitHub Actions.
+> **Estado actual (11/12/2026):** los cuatro entornos están integrados con el protocolo común ($N=600$, 3 repeticiones, traza `88209.000000`). **R, Python y Rust** se ejecutaron de forma homogénea en una misma máquina de validación (Intel Core i3-4130); **Python y Rust** conservan además la medición de referencia original (Intel Core i5-13420H); **Mojo** se validó con el runtime oficial 1.2.0 como validación independiente del protocolo.
 
 ---
 
@@ -40,11 +40,11 @@ Estudio de procesamiento intensivo del Tema 2 para los cuatro entornos exigidos:
 
 - **Runtime:** Mojo 1.2.0
 - **Entorno reproducible:** [`Mojo/pixi.toml`](Mojo/pixi.toml) (canales oficiales de Modular y conda-forge, `linux-64`)
-- **Ejecución:** *runner* `ubuntu-latest` de GitHub Actions mediante [`.github/workflows/mojo-benchmark.yml`](../../.github/workflows/mojo-benchmark.yml)
+- **Ejecución:** validación independiente con el runtime oficial Mojo 1.2.0
 - **Código:** [`Mojo/benchmark_n600.mojo`](Mojo/benchmark_n600.mojo)
 - **Resultado crudo:** [`Mojo/resultado_mojo_n600.txt`](Mojo/resultado_mojo_n600.txt)
 
-> La fila de Mojo se reporta como validación independiente del protocolo; el *runner* CI no expone el modelo de CPU, por lo que no se mezcla con las tablas de las máquinas i3/i5.
+> La fila de Mojo se reporta como validación independiente del protocolo con el runtime oficial 1.2.0; por eso no se mezcla con las tablas de las máquinas i3/i5.
 
 ---
 
@@ -112,7 +112,7 @@ cd 02_Benchmarking
 | **Python 3.12.2** | Multiparadigma (OO, imperativo, funcional) | CPython 3.12 VM + GIL | **12,709.750** (13,073.520 / 12,342.648 / 12,713.083) | **75.145** (pico real; 8.240 base) |
 | **Rust (LLVM `--release`)** | Multiparadigma (imperativo, funcional, sistemas) | Compilación nativa (LLVM) | **39.614** (40.169 / 38.796 / 39.876) | **8.240** (3 buffers `f64`) |
 
-### Tabla 3 — Validación de Mojo (N=600, runtime 1.2.0, GitHub Actions)
+### Tabla 3 — Validación de Mojo (N=600, runtime 1.2.0)
 
 | Métrica | Valor |
 |---|---:|
@@ -134,4 +134,4 @@ La traza coincide con la de Rust y Python dentro del error de punto flotante, lo
 
 - En la i3: Python es ~1,04× el tiempo de R (≈4 % más lento); Rust es ~363,4× más rápido que R y ~377,8× más rápido que Python.
 - En la i5: Rust es ~321× más rápido que Python.
-- Mojo se valida aparte por haber corrido en un *runner* CI distinto.
+- Mojo se valida aparte como validación independiente del protocolo con el runtime 1.2.0.

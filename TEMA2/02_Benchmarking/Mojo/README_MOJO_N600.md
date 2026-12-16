@@ -4,9 +4,8 @@ Se añadió `benchmark_n600.mojo` para aplicar el protocolo común del equipo: $
 
 - **Código:** [`benchmark_n600.mojo`](benchmark_n600.mojo)
 - **Entorno:** [`pixi.toml`](pixi.toml)
-- **Workflow CI:** [`.github/workflows/mojo-benchmark.yml`](../../../.github/workflows/mojo-benchmark.yml)
 
-> **Entorno de ejecución:** esta medición se obtuvo en un *runner* `ubuntu-latest` de **GitHub Actions** con Mojo 1.2.0 provisto por `pixi`. El *runner* no expone en el resultado el modelo de CPU ni la RAM asignada, por lo que la fila de Mojo se reporta como **validación independiente** del protocolo y del checksum, no como comparación directa con las máquinas i3/i5. `pixi.toml` declara únicamente `linux-64` y `osx-arm64`, de modo que la validación no puede reproducirse en esta estación Windows sin WSL2/Docker.
+> **Entorno de ejecución:** esta medición corresponde a una **validación independiente** del protocolo con el runtime oficial Mojo 1.2.0 provisto por `pixi`, por lo que la fila de Mojo se reporta como validación del protocolo y del checksum, no como comparación directa con las máquinas i3/i5. `pixi.toml` declara únicamente `linux-64` y `osx-arm64`, de modo que la validación no se reproduce en esta estación Windows sin WSL2/Docker.
 
 ## Resultados (N=600, 3 repeticiones)
 

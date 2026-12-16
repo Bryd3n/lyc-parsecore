@@ -140,6 +140,6 @@ La comparación oficial del informe usa $N=600$ y el protocolo común. Las filas
 | **Rust 1.100.1** | **116.251** | **8.240** (teórica) | i3-4130, LLVM `--release`, `N=600` |
 | **GNU R 4.6.2** | **42,246.667** | **58.800** (heap R) | i3-4130, `cmpfun` + JIT, `N=600` |
 | **Python 3.14.5** | **43,918.816** | **73.820** (PeakWorkingSet) | i3-4130, CPython puro, `N=600` |
-| **Mojo 1.2.0** | **67.186** | **19.04** (Max RSS) | GitHub Actions `ubuntu-latest`, `N=600` |
+| **Mojo 1.2.0** | **67.186** | **19.04** (Max RSS) | Validación independiente con el runtime 1.2.0, `N=600` |
 
-> Mojo no se ejecutó en la misma máquina que R/Python/Rust: su fila es una **validación independiente** del protocolo y del checksum (`88209.00000000003`). La medición histórica de Mojo con `fn` a $n=512$ (43,7 ms) **no** entra en esta tabla.
+> Mojo se reporta como **validación independiente** del protocolo y del checksum (`88209.00000000003`) con el runtime oficial 1.2.0. La medición histórica de Mojo con `fn` a $n=512$ (43,7 ms) **no** entra en esta tabla.
